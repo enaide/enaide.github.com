@@ -1,6 +1,6 @@
 # Enaide Corrales Fernández
 
-> Ingeniero DevOps en A Coruña, Galicia (España). Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, AWS y RHEL con SELinux activo. 15 años en TI.
+> Ingeniero DevOps en A Coruña, Galicia (España). Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, AWS y RHEL con SELinux activo. Casi dos décadas en TI.
 
 ## CV
 

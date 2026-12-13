@@ -28,7 +28,7 @@ Sitio web personal de Enaide Corrales Fernández, Ingeniero DevOps. Estático, s
 1. **Monograma "EC"** (`#i-monogram` en el sprite; `assets/img/monograma.svg` como fichero): construido con el mismo vocabulario del diagrama (trazos rectos y nodos). También es favicon e imagen Open Graph.
 2. **Hero-diagrama** de `terraform-k8s-cluster`: VPC, control-plane + 2 workers EC2 Spot, S3, SSM Parameter Store, `/healthz`, validación final. Los nodos pasan de `Pending` a `Ready` en 0,4 / 1,0 / 1,3 s; con `prefers-reduced-motion` aparecen ya en `Ready`.
 3. **Tarjetas-manifiesto** por proyecto: nombre real del repositorio en mono, eyebrow, bullets literales, chips de tecnologías (texto real), `<details>` con enlaces a la documentación y acción "Ver repositorio".
-4. **Línea de tiempo** 2011–2018 / 2018–2025 / 2025–hoy, vertical en móvil y horizontal desde 768 px.
+4. **Línea de tiempo** 2007–2009 / 2009–2018 / 2018–2025 / 2025–2026, vertical en móvil y horizontal desde 768 px.
 5. **Barra de estado** en el pie: `site: static · host: GitHub Pages · updated: AAAA-MM-DD · src: cv.md · pdf: cv.pdf`.
 
 ---
@@ -47,7 +47,7 @@ Sitio web personal de Enaide Corrales Fernández, Ingeniero DevOps. Estático, s
 | `--muted` | `#A3AFC0` | 8,4 / 7,7 | `#4F5B6B` | 6,6 / 6,9 | metadatos |
 | `--accent` | `#F2B544` | 10,2 / 9,4 | `#9A5B00` | 5,1 / 5,4 | acción, foco, monograma |
 | `--accent-ink` | `#0B1220` | 10,2 sobre accent | `#FFFFFF` | 5,4 sobre accent | texto del botón primario |
-| `--ready` | `#3DDC97` | 10,6 / 9,7 | `#0E7A4A` | 5,1 / 5,4 | estado Ready, "actualidad" |
+| `--ready` | `#3DDC97` | 10,6 / 9,7 | `#0E7A4A` | 5,1 / 5,4 | estado Ready |
 | `--link` | `#8FC1FF` | 10,0 / 9,2 | `#0B5CAD` | 6,3 / 6,7 | enlaces |
 
 Mínimos: 4,5:1 texto, 3:1 componentes interactivos. Solo tres colores con significado (acento, ready, link).
@@ -132,10 +132,9 @@ Ver `VERIFICACION.md` para la evidencia completa (validador HTML, Lighthouse mó
 
 | Qué | Dónde | Estado |
 |---|---|---|
-| Anclas del README de `terraform-k8s-cluster` | `index.html`, tarjeta 1, `href="…#{{ANCLA_*}}"` + `<mark class="todo">` | pendiente de leer el README |
-| Anclas del README de `helm-api-config-store` | tarjeta 3, segundo bloque | pendiente |
-| Anclas del README de `podman-micro-services` | tarjeta 4 | pendiente |
-| Renombrar `ansible-wordpress` → `ansible-lamp-rhel9` en GitHub | el sitio enlaza a la URL actual, que seguirá funcionando por la redirección de GitHub | pendiente (decisión D4) |
+| Anclas del README de `terraform-k8s-cluster` | tarjeta 1: `#decisiones-de-ingeniería`, `#seguridad`, `#limitaciones-conocidas-y-próximos-pasos` | resueltas el 13/12/2026 |
+| Anclas del README de `helm-api-config-store` | tarjeta 3: `#arquitectura` (etiquetada "Arquitectura del chart" porque ese README no tiene sección de decisiones), `#seguridad`, `#limitaciones-conocidas` | resueltas el 13/12/2026 |
+| Anclas del README de `podman-micro-services` | tarjeta 4: `#2-decisiones-de-ingeniería`, `#12-seguridad`, `#13-limitaciones-conocidas-y-próximos-pasos` | resueltas el 13/12/2026 |
 | Cifrar `vars/secrets.yml` con Ansible Vault en ese repo | repo externo; el CV ya dice "preparados para Ansible Vault" | opcional |
 | Fechas de los proyectos | no se muestran (decisión D10) | sin cambios |
 

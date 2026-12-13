@@ -65,16 +65,16 @@ Sin peticiones a terceros. `og.png` (59 KB) solo lo descargan las redes sociales
 ## 7. Contenido
 
 - 45 anclas internas; 0 rotas.
-- `cv.md` es una copia byte a byte de `cv-devops.md` v2.
-- 9 placeholders `{{ANCLA_*}}` visibles con la marca "ancla pendiente" (3 repos no verificados × 3 enlaces); listados en README §8.
+- `cv.md` contiene desde el 13/12/2026 la versión optimizada del CV (cuatro etapas 2007–2026); antes era copia byte a byte de `cv-devops.md` v2.
+- 9 placeholders `{{ANCLA_*}}` con la marca "ancla pendiente": resueltos el 13/12/2026 con los anclajes reales de los README de los tres repos; listado en README §8.
 - Ningún texto fuera del CV salvo microcopy de interfaz: "Ir al contenido", "Menú", "Ver proyectos", "Descargar CV (PDF)", "GitHub", "Documentación del proyecto", "Ver repositorio →", "Servicio →", "Chart de Helm →", "Cambiar a tema claro/oscuro", etiquetas de la línea de tiempo (derivadas del párrafo del perfil) y la barra de estado.
 
 ## 8. Impresión
 
-`@media print`: nav, botones, paneles y barra de estado ocultos; diagrama ancho estático; URLs externas impresas entre paréntesis. 8 páginas A4.
+`@media print`: nav, botones, paneles y barra de estado ocultos; diagrama ancho estático; URLs externas impresas entre paréntesis. 12 páginas A4 en medición headless del 13/12/2026 (@page A4, márgenes 1,4 cm, `<details>` plegados), tras la actualización de contenido.
 
 ## 9. Pendiente (no verificable desde este entorno)
 
-- Existencia y README de `terraform-k8s-cluster`, `helm-api-config-store`, `podman-micro-services`.
-- Renombrado de `ansible-wordpress` → `ansible-lamp-rhel9`.
 - Validación de JSON-LD y OG en herramientas externas tras publicar.
+
+Resuelto el 13/12/2026: existencia de `terraform-k8s-cluster`, `helm-api-config-store`, `podman-micro-services` y `ansible-wordpress` verificada vía API de GitHub; el renombrado previsto en la decisión D4 se descartó (el repositorio permanece como `ansible-wordpress`, y el sitio y el CV ya lo usan con ese nombre).

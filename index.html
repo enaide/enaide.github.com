@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Enaide Corrales Fernández · Ingeniero DevOps · Terraform, Kubernetes</title>
-  <meta name="description" content="Ingeniero DevOps en A Coruña. Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, AWS y RHEL con SELinux.">
+  <meta name="description" content="Ingeniero DevOps Senior en A Coruña. Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, AWS y RHEL con SELinux.">
   <meta name="author" content="Enaide Corrales Fernández">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
@@ -53,8 +53,8 @@
     "name": "Enaide Corrales Fernández",
     "givenName": "Enaide",
     "familyName": "Corrales Fernández",
-    "jobTitle": "Ingeniero DevOps",
-    "description": "Ingeniero DevOps con 15 años en TI. Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, todo sobre RHEL, Fedora y Amazon Linux con SELinux activo.",
+    "jobTitle": "Ingeniero DevOps Senior",
+    "description": "Ingeniero DevOps con casi dos décadas en TI. Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, todo sobre RHEL, Fedora y Amazon Linux con SELinux activo.",
     "url": "https://enaide.github.io/",
     "image": "https://enaide.github.io/assets/img/foto.png",
     "email": "mailto:ecfcode@gmail.com",
@@ -132,7 +132,7 @@
     <div class="hero__text">
       <img class="hero__photo" src="assets/img/foto.png" alt="Enaide Corrales Fernández" width="256" height="256" decoding="async" fetchpriority="high">
       <h1 id="hero-title">Enaide Corrales Fernández</h1>
-      <p class="hero__title">Ingeniero DevOps · Infraestructura como código (Terraform, Ansible) · Kubernetes · AWS · Linux RHEL</p>
+      <p class="hero__title">Ingeniero DevOps Senior · Infraestructura como código (Terraform, Ansible) · Kubernetes · AWS · Linux RHEL</p>
       <p class="hero__lead">Esa combinación me permite diseñar plataformas pensando en quien las despliega y en quien las opera.</p>
       <p class="hero__actions">
         <a class="btn btn--primary" href="#proyectos">Ver proyectos</a>
@@ -149,7 +149,7 @@
     <figure class="hero__figure">
       <svg class="diagram diagram--wide" viewBox="0 0 720 440" role="img" aria-labelledby="dgw-title dgw-desc">
   <title id="dgw-title">Diagrama del clúster Kubernetes desplegado con Terraform en AWS (terraform-k8s-cluster)</title>
-  <desc id="dgw-desc">terraform apply crea una VPC con subred, IGW, Security Groups por rol e IAM acotado; dentro, un control-plane y dos workers en EC2 Spot sobre Amazon Linux 2023. Los scripts de bootstrap por fases viven en S3. El control-plane publica el join command como SecureString en SSM Parameter Store y los workers lo consumen con timeout, comprobando /healthz. El apply no termina hasta validar SSM, SSH y nodos Ready. CNI Calico vía Tigera operator.</desc>
+  <desc id="dgw-desc">terraform apply crea una VPC con subred, IGW, Security Groups por rol e IAM acotado; dentro, un control-plane y dos workers en EC2 Spot sobre Amazon Linux 2023. Los scripts de bootstrap por fases viven en S3. El control-plane publica el join command como SecureString en SSM Parameter Store y los workers lo consumen con timeout, comprobando /healthz. El apply solo se completa tras validar SSM, SSH y nodos Ready. CNI Calico vía Tigera operator.</desc>
   <defs>
     <marker id="dgw-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" class="dg-ah"/></marker>
   </defs>
@@ -223,7 +223,7 @@
 </svg>
       <svg class="diagram diagram--tall" viewBox="0 0 360 560" role="img" aria-labelledby="dgt-title dgt-desc">
   <title id="dgt-title">Diagrama del clúster Kubernetes desplegado con Terraform en AWS (terraform-k8s-cluster)</title>
-  <desc id="dgt-desc">terraform apply crea una VPC con subred, IGW, Security Groups por rol e IAM acotado; dentro, un control-plane y dos workers en EC2 Spot sobre Amazon Linux 2023. Los scripts de bootstrap por fases viven en S3. El control-plane publica el join command como SecureString en SSM Parameter Store y los workers lo consumen con timeout, comprobando /healthz. El apply no termina hasta validar SSM, SSH y nodos Ready. CNI Calico vía Tigera operator.</desc>
+  <desc id="dgt-desc">terraform apply crea una VPC con subred, IGW, Security Groups por rol e IAM acotado; dentro, un control-plane y dos workers en EC2 Spot sobre Amazon Linux 2023. Los scripts de bootstrap por fases viven en S3. El control-plane publica el join command como SecureString en SSM Parameter Store y los workers lo consumen con timeout, comprobando /healthz. El apply solo se completa tras validar SSM, SSH y nodos Ready. CNI Calico vía Tigera operator.</desc>
   <defs>
     <marker id="dgt-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" class="dg-ah"/></marker>
   </defs>
@@ -297,7 +297,7 @@
   <section class="section container" id="perfil" aria-labelledby="perfil-title">
     <h2 id="perfil-title" class="section__title">Perfil</h2>
     <div class="prose">
-      <p>Ingeniero DevOps con 15 años en TI. Empecé administrando redes, virtualización y servidores Linux/Windows (2011–2018), pasé siete años construyendo y operando aplicaciones Java/Spring, Angular y serverless en AWS (2018–2025) y desde 2025 administro infraestructura cloud y entornos en contenedores. Esa combinación me permite diseñar plataformas pensando en quien las despliega y en quien las opera.</p>
+      <p>Ingeniero DevOps con casi dos décadas en TI repartidas en cuatro etapas: desarrollé software en Desoft (2007–2009), administré redes, virtualización y servidores Linux y Windows en el sector salud y en CIMEX (2009–2018), construí aplicaciones Java/Spring, Angular y serverless en AWS (2018–2025) y operé la infraestructura cloud de un proyecto personal de servicios digitales (2025–2026). Esa combinación me permite diseñar plataformas pensando en quien las despliega y en quien las opera. Estoy en búsqueda activa de mi siguiente posición DevOps en España, con incorporación inmediata.</p>
       <p>Construyo entornos reproducibles y seguros por defecto: infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, todo sobre RHEL, Fedora y Amazon Linux con SELinux activo. Cada decisión de ingeniería queda documentada con su beneficio, sus riesgos abiertos y los pasos pendientes antes de producción.</p>
     </div>
   </section>
@@ -330,9 +330,9 @@
         <details class="docs">
           <summary>Documentación del proyecto</summary>
           <ul class="docs__list">
-            <li><a href="https://github.com/enaide/terraform-k8s-cluster#{{ANCLA_DECISIONES}}" rel="noopener">Decisiones de ingeniería</a> <mark class="todo">ancla pendiente</mark></li>
-            <li><a href="https://github.com/enaide/terraform-k8s-cluster#{{ANCLA_SEGURIDAD}}" rel="noopener">Seguridad y brechas conocidas</a> <mark class="todo">ancla pendiente</mark></li>
-            <li><a href="https://github.com/enaide/terraform-k8s-cluster#{{ANCLA_LIMITACIONES}}" rel="noopener">Limitaciones y próximos pasos</a> <mark class="todo">ancla pendiente</mark></li>
+            <li><a href="https://github.com/enaide/terraform-k8s-cluster#decisiones-de-ingeniería" rel="noopener">Decisiones de ingeniería</a></li>
+            <li><a href="https://github.com/enaide/terraform-k8s-cluster#seguridad" rel="noopener">Seguridad y brechas conocidas</a></li>
+            <li><a href="https://github.com/enaide/terraform-k8s-cluster#limitaciones-conocidas-y-próximos-pasos" rel="noopener">Limitaciones y próximos pasos</a></li>
           </ul>
         </details>
         <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/terraform-k8s-cluster" rel="noopener">Ver repositorio →</a></p>
@@ -340,7 +340,7 @@
 
       <article class="card" aria-labelledby="p2-title">
         <header class="card__head">
-          <a class="card__repo mono" href="https://github.com/enaide/ansible-wordpress" rel="noopener">ansible-lamp-rhel9</a>
+          <a class="card__repo mono" href="https://github.com/enaide/ansible-wordpress" rel="noopener">ansible-wordpress</a>
           <span class="card__icons" aria-hidden="true">
             <svg class="icon"><use href="#i-vagrant"/></svg><svg class="icon"><use href="#i-ansible"/></svg><svg class="icon"><use href="#i-redhat"/></svg>
           </span>
@@ -397,9 +397,9 @@
           </ul>
           <p class="docs__group mono">helm-api-config-store</p>
           <ul class="docs__list">
-            <li><a href="https://github.com/enaide/helm-api-config-store#{{ANCLA_DECISIONES}}" rel="noopener">Decisiones de ingeniería</a> <mark class="todo">ancla pendiente</mark></li>
-            <li><a href="https://github.com/enaide/helm-api-config-store#{{ANCLA_SEGURIDAD}}" rel="noopener">Seguridad y brechas conocidas</a> <mark class="todo">ancla pendiente</mark></li>
-            <li><a href="https://github.com/enaide/helm-api-config-store#{{ANCLA_LIMITACIONES}}" rel="noopener">Limitaciones y próximos pasos</a> <mark class="todo">ancla pendiente</mark></li>
+            <li><a href="https://github.com/enaide/helm-api-config-store#arquitectura" rel="noopener">Arquitectura del chart</a></li>
+            <li><a href="https://github.com/enaide/helm-api-config-store#seguridad" rel="noopener">Seguridad y brechas conocidas</a></li>
+            <li><a href="https://github.com/enaide/helm-api-config-store#limitaciones-conocidas" rel="noopener">Limitaciones y próximos pasos</a></li>
           </ul>
         </details>
         <p class="card__actions">
@@ -428,9 +428,9 @@
         <details class="docs">
           <summary>Documentación del proyecto</summary>
           <ul class="docs__list">
-            <li><a href="https://github.com/enaide/podman-micro-services#{{ANCLA_DECISIONES}}" rel="noopener">Decisiones de ingeniería</a> <mark class="todo">ancla pendiente</mark></li>
-            <li><a href="https://github.com/enaide/podman-micro-services#{{ANCLA_SEGURIDAD}}" rel="noopener">Seguridad y brechas conocidas</a> <mark class="todo">ancla pendiente</mark></li>
-            <li><a href="https://github.com/enaide/podman-micro-services#{{ANCLA_LIMITACIONES}}" rel="noopener">Limitaciones y próximos pasos</a> <mark class="todo">ancla pendiente</mark></li>
+            <li><a href="https://github.com/enaide/podman-micro-services#2-decisiones-de-ingeniería" rel="noopener">Decisiones de ingeniería</a></li>
+            <li><a href="https://github.com/enaide/podman-micro-services#12-seguridad" rel="noopener">Seguridad y brechas conocidas</a></li>
+            <li><a href="https://github.com/enaide/podman-micro-services#13-limitaciones-conocidas-y-próximos-pasos" rel="noopener">Limitaciones y próximos pasos</a></li>
           </ul>
         </details>
         <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/podman-micro-services" rel="noopener">Ver repositorio →</a></p>
@@ -486,9 +486,13 @@
   <section class="section container" id="experiencia" aria-labelledby="experiencia-title">
     <h2 id="experiencia-title" class="section__title">Experiencia profesional</h2>
 
-    <ol class="timeline" aria-label="Línea de tiempo, 2011 a hoy">
+    <ol class="timeline" aria-label="Línea de tiempo, 2007 – 2026">
+      <li class="timeline__item timeline__item--dev">
+        <span class="timeline__years mono">2007 – 2009</span>
+        <span class="timeline__label">Desarrollo de software en Desoft</span>
+      </li>
       <li class="timeline__item timeline__item--sys">
-        <span class="timeline__years mono">2011 – 2018</span>
+        <span class="timeline__years mono">2009 – 2018</span>
         <span class="timeline__label">Redes, virtualización y servidores Linux/Windows</span>
       </li>
       <li class="timeline__item timeline__item--dev">
@@ -496,14 +500,14 @@
         <span class="timeline__label">Aplicaciones Java/Spring, Angular y serverless en AWS</span>
       </li>
       <li class="timeline__item timeline__item--cloud">
-        <span class="timeline__years mono">2025 – hoy</span>
+        <span class="timeline__years mono">2025 – 2026</span>
         <span class="timeline__label">Infraestructura cloud y entornos en contenedores</span>
       </li>
     </ol>
 
     <article class="job" aria-labelledby="j1-title">
-      <h3 id="j1-title" class="job__title">Fundador y administrador de sistemas cloud <span class="job__org">— Cognidatum</span></h3>
-      <p class="job__meta mono">Galicia, España · 04/2025 – <span class="job__now">actualidad</span></p>
+      <h3 id="j1-title" class="job__title">Administrador de infraestructura cloud <span class="job__org">— Cognidatum, proyecto personal de servicios digitales</span></h3>
+      <p class="job__meta mono">Galicia, España · 04/2025 – 09/2026</p>
       <ul class="job__list">
         <li>Diseño, aprovisionamiento y mantenimiento de entornos Linux en VPS (Contabo).</li>
         <li>Arquitecturas en contenedores con Docker y gestión centralizada con Portainer.</li>
@@ -516,7 +520,7 @@
     <article class="job" aria-labelledby="j2-title">
       <h3 id="j2-title" class="job__title">Desarrollo backend y full stack sobre contenedores y AWS</h3>
       <p class="job__meta mono">2018 – 2025</p>
-      <p class="job__note">Siete años construyendo aplicaciones que se desplegaban en Docker, Kubernetes y AWS, lo que da contexto directo sobre qué necesita un equipo de desarrollo de la plataforma.</p>
+      <p class="job__note">Casi siete años construyendo aplicaciones que se desplegaban en Docker, Kubernetes y AWS, lo que da contexto directo sobre qué necesita un equipo de desarrollo de la plataforma.</p>
       <ul class="job__entries">
         <li>
           <p class="entry__head"><strong>Getronics</strong> <span class="entry__ctx">(cliente: Generalitat de Catalunya)</span> · Desarrollador backend <span class="entry__dates mono">06/2024 – 03/2025</span></p>
@@ -560,6 +564,7 @@
       <div class="edu__row"><dt class="mono">2026</dt><dd><strong>Administración de bases de datos en Oracle</strong> (IFCT005PO, 40 h presencial) — CAS Training, programa SEPE / NextGenerationEU</dd></div>
       <div class="edu__row"><dt class="mono">2025</dt><dd><strong>Certificado profesional Google: Automatización de TI con Python</strong> (incluye <em>Configuration Management and the Cloud</em>) — Coursera</dd></div>
       <div class="edu__row"><dt class="mono">2021</dt><dd><strong>AWS Technical Essentials</strong> y <strong>Architecting on AWS</strong> — formación oficial AWS, Santiago de Chile</dd></div>
+      <div class="edu__row"><dt class="mono">2008–2009</dt><dd><strong>Postgrados de GNU/Linux, Administración de Redes y Programación Avanzada en Java</strong>, evaluados con Excelente — Universidad de Holguín</dd></div>
       <div class="edu__row"><dt class="mono">2002–2007</dt><dd><strong>Ingeniero en Ciencias Informáticas</strong> — Universidad de Ciencias Informáticas (UCI), La Habana</dd></div>
       <div class="edu__row"><dt class="mono">Idiomas</dt><dd><strong>Español:</strong> nativo · <strong>Inglés:</strong> B1</dd></div>
     </dl>
@@ -580,7 +585,7 @@
       <li><a href="cv.md">cv.md</a></li>
       <li><a href="cv.pdf">cv.pdf</a></li>
     </ul>
-    <p class="status mono">site: static · host: GitHub Pages · updated: <time datetime="2026-11-13">2026-11-13</time> · src: <a href="cv.md">cv.md</a> · pdf: <a href="cv.pdf">cv.pdf</a></p>
+    <p class="status mono">site: static · host: GitHub Pages · updated: <time datetime="2026-12-13">2026-12-13</time> · src: <a href="cv.md">cv.md</a> · pdf: <a href="cv.pdf">cv.pdf</a></p>
     <p class="colophon">Enaide Corrales Fernández · A Coruña, Galicia (España)</p>
   </div>
 </footer>
