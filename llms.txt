@@ -1,11 +1,23 @@
 # Enaide Corrales Fernández
 
-> Ingeniero DevOps en A Coruña, Galicia (España). Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, AWS y RHEL con SELinux activo. Casi dos décadas en TI.
+> Ingeniero DevOps Senior en A Coruña, Galicia (España). Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, AWS y RHEL con SELinux activo. Casi dos décadas en TI. En 2025 mantuve una línea propia de laboratorios de IA aplicada sobre documentos, con modelos ejecutados en local.
 
 ## CV
 
 - [CV completo en Markdown](https://enaide.github.io/cv.md): perfil, competencias, proyectos documentados, experiencia y formación.
 - [CV en PDF](https://enaide.github.io/cv.pdf)
+
+## Proyectos de IA aplicada (2025)
+
+Laboratorios propios con modelos ejecutados en local siempre que fue posible, documentados en GitHub:
+
+- [docling-lab](https://github.com/enaide/docling-lab): pipeline documental asíncrono con FastAPI, Celery y Redis, workers por recurso y captioning con SmolVLM2
+- [rag-contextual-retrieval](https://github.com/enaide/rag-contextual-retrieval): recuperación aumentada sobre un corpus de 90 documentos y 737 fragmentos de código
+- [docling-ocr](https://github.com/enaide/docling-ocr): evaluación de Docling como parser de documentos y encadenado con LlamaIndex
+- [api-supabase](https://github.com/enaide/api-supabase): búsqueda híbrida con Reciprocal Rank Fusion sobre Supabase
+- [api-gpu-whisper](https://github.com/enaide/api-gpu-whisper): transcripción de audio con faster-whisper en GPU
+- [docling-translate](https://github.com/enaide/docling-translate): traducción de PDF elemento a elemento con Docling y Ollama
+- [docling-vlm-pipe](https://github.com/enaide/docling-vlm-pipe): OCR con el pipeline VLM de Docling y modelos de visión locales
 
 ## Enlaces
 

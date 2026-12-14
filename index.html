@@ -298,7 +298,7 @@
     <h2 id="perfil-title" class="section__title">Perfil</h2>
     <div class="prose">
       <p>Ingeniero DevOps con casi dos décadas en TI repartidas en cuatro etapas: desarrollé software en Desoft (2007–2009), administré redes, virtualización y servidores Linux y Windows en el sector salud y en CIMEX (2009–2018), construí aplicaciones Java/Spring, Angular y serverless en AWS (2018–2025) y operé la infraestructura cloud de un proyecto personal de servicios digitales (2025–2026). Esa combinación me permite diseñar plataformas pensando en quien las despliega y en quien las opera. Estoy en búsqueda activa de mi siguiente posición DevOps en España, con incorporación inmediata.</p>
-      <p>Construyo entornos reproducibles y seguros por defecto: infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, todo sobre RHEL, Fedora y Amazon Linux con SELinux activo. Cada decisión de ingeniería queda documentada con su beneficio, sus riesgos abiertos y los pasos pendientes antes de producción.</p>
+      <p>Construyo entornos reproducibles y seguros por defecto: infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, todo sobre RHEL, Fedora y Amazon Linux con SELinux activo. Cada decisión de ingeniería queda documentada con su beneficio, sus riesgos abiertos y los pasos pendientes antes de producción. En 2025 mantuve en paralelo una línea de laboratorios de IA aplicada sobre documentos —parsers, OCR con modelos de visión, búsqueda híbrida, recuperación aumentada y transcripción— con los modelos ejecutados en local siempre que fue posible.</p>
     </div>
   </section>
 
@@ -439,6 +439,131 @@
     </div>
   </section>
 
+  <!-- ============ PROYECTOS IA ============ -->
+  <section class="section container" id="proyectos-ia" aria-labelledby="proyectos-ia-title">
+    <h2 id="proyectos-ia-title" class="section__title">Proyectos de IA aplicada <span class="section__sub">laboratorios 2025 · modelos en local</span></h2>
+    <p class="section__lead">Laboratorios propios de 2025 con modelos ejecutados en local siempre que fue posible: conversión y análisis de documentos, búsqueda híbrida, recuperación aumentada y transcripción de audio.</p>
+
+    <div class="cards">
+
+      <article class="card" aria-labelledby="ia1-title">
+        <header class="card__head">
+          <a class="card__repo mono" href="https://github.com/enaide/docling-lab" rel="noopener">docling-lab</a>
+          <span class="card__icons" aria-hidden="true">
+            <svg class="icon"><use href="#i-python"/></svg>
+          </span>
+        </header>
+        <p class="card__eyebrow mono">FastAPI · Celery · Redis</p>
+        <h3 id="ia1-title" class="card__title">Pipeline documental asíncrono con FastAPI, Celery y Docling</h3>
+        <ul class="card__list">
+          <li>Conversión de PDF a Markdown e imágenes, síncrona y por lotes, con trabajos asíncronos en Celery sobre Redis como broker y backend; estado consultable por <code>job_id</code>.</li>
+          <li>Dos colas por recurso (<code>cpu_tasks</code> / <code>gpu_tasks</code>): el worker de CPU arranca con CUDA oculta; el de GPU genera descripciones de imágenes con SmolVLM2-2.2B-Instruct y embeddings con nomic-embed-text-v1.5.</li>
+          <li>Fragmentación por tokens con <em>HybridChunker</em> de Docling y un pipeline que encadena conversión y fragmentación; lock de Redis contra lotes concurrentes con respuesta <code>409 Conflict</code>.</li>
+          <li>Diseñado como backend documental de flujos de automatización con n8n, junto a la API de transcripción y la búsqueda híbrida.</li>
+        </ul>
+        <ul class="chips" aria-label="Tecnologías">
+          <li>FastAPI</li><li>Celery</li><li>Redis</li><li>Docling</li><li>SmolVLM2</li><li>nomic-embed</li><li>PyTorch</li><li>n8n</li>
+        </ul>
+        <details class="docs">
+          <summary>Documentación del proyecto</summary>
+          <ul class="docs__list">
+            <li><a href="https://github.com/enaide/docling-lab#2-arquitectura" rel="noopener">Arquitectura</a></li>
+            <li><a href="https://github.com/enaide/docling-lab#5-decisiones-de-diseño" rel="noopener">Decisiones de diseño</a></li>
+            <li><a href="https://github.com/enaide/docling-lab#6-limitaciones-conocidas" rel="noopener">Limitaciones conocidas</a></li>
+          </ul>
+        </details>
+        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/docling-lab" rel="noopener">Ver repositorio →</a></p>
+      </article>
+
+      <article class="card" aria-labelledby="ia2-title">
+        <header class="card__head">
+          <a class="card__repo mono" href="https://github.com/enaide/rag-contextual-retrieval" rel="noopener">rag-contextual-retrieval</a>
+          <span class="card__icons" aria-hidden="true">
+            <svg class="icon"><use href="#i-python"/></svg>
+          </span>
+        </header>
+        <p class="card__eyebrow mono">RAG · embeddings · evaluación</p>
+        <h3 id="ia2-title" class="card__title">Recuperación aumentada sobre un corpus de código</h3>
+        <ul class="card__list">
+          <li>Corpus de 90 documentos y 737 fragmentos de código (Rust, C/C++, Java) con conjunto de evaluación de 248 consultas y fragmentos dorados.</li>
+          <li><code>VectorDB</code> en memoria: embeddings voyage-2 por lotes de 128, similitud por producto punto, caché de consultas y persistencia en pickle.</li>
+          <li>El cuaderno documenta el pipeline base (fragmentación por encabezados, embedding y similitud) como punto de partida del patrón de recuperación contextual de Anthropic.</li>
+        </ul>
+        <ul class="chips" aria-label="Tecnologías">
+          <li>Python</li><li>NumPy</li><li>voyage-2</li><li>Anthropic</li><li>RAG</li>
+        </ul>
+        <details class="docs">
+          <summary>Documentación del proyecto</summary>
+          <ul class="docs__list">
+            <li><a href="https://github.com/enaide/rag-contextual-retrieval#2-datos" rel="noopener">Datos del corpus</a></li>
+            <li><a href="https://github.com/enaide/rag-contextual-retrieval#5-decisiones-de-diseño" rel="noopener">Decisiones de diseño</a></li>
+            <li><a href="https://github.com/enaide/rag-contextual-retrieval#6-limitaciones" rel="noopener">Limitaciones</a></li>
+          </ul>
+        </details>
+        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/rag-contextual-retrieval" rel="noopener">Ver repositorio →</a></p>
+      </article>
+
+      <article class="card" aria-labelledby="ia3-title">
+        <header class="card__head">
+          <a class="card__repo mono" href="https://github.com/enaide/docling-ocr" rel="noopener">docling-ocr</a>
+          <span class="card__icons" aria-hidden="true">
+            <svg class="icon"><use href="#i-python"/></svg>
+          </span>
+        </header>
+        <p class="card__eyebrow mono">Docling · LlamaIndex · evaluación</p>
+        <h3 id="ia3-title" class="card__title">Evaluación de Docling como parser de documentos</h3>
+        <ul class="card__list">
+          <li>Parser por defecto frente a opciones avanzadas (OCR con EasyOCR y Tesseract, estructura de tablas, perfilado de tiempos) sobre un informe corporativo, con artefactos comparados.</li>
+          <li>Exportación de figuras con imágenes embebidas y de tablas a pandas, decodificación de imágenes en base64 y fragmentación del Markdown resultante.</li>
+          <li>Encadenado con LlamaIndex (DoclingReader, VectorStoreIndex) y modelos de Ollama y HuggingFace para consultar el informe en lenguaje natural.</li>
+          <li>Con atribución del cuaderno base y las dependencias declaradas que no se usan, documentadas en el README.</li>
+        </ul>
+        <ul class="chips" aria-label="Tecnologías">
+          <li>Docling</li><li>LlamaIndex</li><li>Ollama</li><li>EasyOCR</li><li>Tesseract</li><li>pandas</li>
+        </ul>
+        <details class="docs">
+          <summary>Documentación del proyecto</summary>
+          <ul class="docs__list">
+            <li><a href="https://github.com/enaide/docling-ocr#1-qué-se-evalúa" rel="noopener">Qué se evalúa</a></li>
+            <li><a href="https://github.com/enaide/docling-ocr#5-dependencias-declaradas-que-no-se-usan" rel="noopener">Dependencias declaradas que no se usan</a></li>
+            <li><a href="https://github.com/enaide/docling-ocr#6-limitaciones" rel="noopener">Limitaciones</a></li>
+          </ul>
+        </details>
+        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/docling-ocr" rel="noopener">Ver repositorio →</a></p>
+      </article>
+
+      <article class="card" aria-labelledby="ia4-title">
+        <header class="card__head">
+          <a class="card__repo mono" href="https://github.com/enaide/api-supabase" rel="noopener">api-supabase</a>
+          <span class="card__icons" aria-hidden="true">
+            <svg class="icon"><use href="#i-python"/></svg>
+          </span>
+        </header>
+        <p class="card__eyebrow mono">FastAPI · Supabase · RRF</p>
+        <h3 id="ia4-title" class="card__title">API de búsqueda híbrida sobre Supabase</h3>
+        <ul class="card__list">
+          <li>Búsqueda híbrida de texto completo y vectorial fusionada con Reciprocal Rank Fusion dentro de PostgreSQL mediante RPC; embeddings contra Ollama (nomic-embed-text, 768 dimensiones) con reintentos y retroceso exponencial.</li>
+          <li>FastAPI con factory de aplicación y <code>lifespan</code>, middleware de logging con <code>request_id</code>, errores tipados y <code>/health</code> que verifica Supabase y Ollama por separado.</li>
+          <li>Refactor documentado de la versión monolítica a capas (api, core, models, exceptions), con <code>/search</code>, <code>/embeddings</code> y <code>/search/by_vector</code> bajo <code>/api/v1</code>.</li>
+        </ul>
+        <ul class="chips" aria-label="Tecnologías">
+          <li>FastAPI</li><li>Supabase</li><li>PostgreSQL</li><li>Ollama</li><li>RRF</li><li>httpx</li><li>Pydantic</li>
+        </ul>
+        <details class="docs">
+          <summary>Documentación del proyecto</summary>
+          <ul class="docs__list">
+            <li><a href="https://github.com/enaide/api-supabase#2-flujo" rel="noopener">Flujo de búsqueda</a></li>
+            <li><a href="https://github.com/enaide/api-supabase#5-decisiones-de-diseño" rel="noopener">Decisiones de diseño</a></li>
+            <li><a href="https://github.com/enaide/api-supabase#6-limitaciones" rel="noopener">Limitaciones</a></li>
+          </ul>
+        </details>
+        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/api-supabase" rel="noopener">Ver repositorio →</a></p>
+      </article>
+
+    </div>
+    <p class="section__lead">También del bloque, con README público: <a class="mono" href="https://github.com/enaide/api-gpu-whisper" rel="noopener">api-gpu-whisper</a> · transcripción de audio con faster-whisper en GPU — <a class="mono" href="https://github.com/enaide/docling-translate" rel="noopener">docling-translate</a> · traducción de PDF elemento a elemento — <a class="mono" href="https://github.com/enaide/docling-vlm-pipe" rel="noopener">docling-vlm-pipe</a> · OCR con pipeline VLM.</p>
+  </section>
+
   <!-- ============ COMPETENCIAS ============ -->
   <section class="section container" id="competencias" aria-labelledby="competencias-title">
     <h2 id="competencias-title" class="section__title">Competencias técnicas</h2>
@@ -470,6 +595,14 @@
       <div class="skill">
         <dt>Bases de datos</dt>
         <dd>PostgreSQL, MariaDB/MySQL, Redis, MongoDB, SQL Server, Oracle (administración, curso 2026)</dd>
+      </div>
+      <div class="skill">
+        <dt><span class="skill__icons" aria-hidden="true"><svg class="icon"><use href="#i-python"/></svg></span>IA aplicada y documentos</dt>
+        <dd>Docling (conversión PDF a Markdown, HybridChunker, exportación de tablas y figuras), LlamaIndex (DoclingReader, VectorStoreIndex), modelos de visión autoalojados (SmolVLM2-2.2B, gemma3, granite-vision), Ollama, embeddings (nomic-embed-text-v1.5, voyage-2), faster-whisper (ASR)</dd>
+      </div>
+      <div class="skill">
+        <dt>Procesamiento asíncrono y búsqueda</dt>
+        <dd>n8n (orquestación de flujos en modo cola), Celery (colas por recurso, task routing), Redis (broker, backend, locks distribuidos), búsqueda híbrida con Reciprocal Rank Fusion sobre RPC de Supabase, FastAPI (factory, lifespan, middleware), Pydantic</dd>
       </div>
       <div class="skill">
         <dt><span class="skill__icons" aria-hidden="true"><svg class="icon"><use href="#i-git"/></svg><svg class="icon"><use href="#i-github"/></svg></span>CI/CD y herramientas</dt>
@@ -585,7 +718,7 @@
       <li><a href="cv.md">cv.md</a></li>
       <li><a href="cv.pdf">cv.pdf</a></li>
     </ul>
-    <p class="status mono">site: static · host: GitHub Pages · updated: <time datetime="2026-12-13">2026-12-13</time> · src: <a href="cv.md">cv.md</a> · pdf: <a href="cv.pdf">cv.pdf</a></p>
+    <p class="status mono">site: static · host: GitHub Pages · updated: <time datetime="2026-12-14">2026-12-14</time> · src: <a href="cv.md">cv.md</a> · pdf: <a href="cv.pdf">cv.pdf</a></p>
     <p class="colophon">Enaide Corrales Fernández · A Coruña, Galicia (España)</p>
   </div>
 </footer>
