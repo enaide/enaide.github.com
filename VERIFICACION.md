@@ -10,6 +10,8 @@ $ npx html-validate index.html
 ```
 Correcciones aplicadas durante la verificación: `DOCTYPE` en mayúsculas, `<title>` reducido a 68 caracteres, espacios no separables en el teléfono.
 
+Actualización 15/12/2026: la v2.3 (14/12) reintrodujo 9 errores `aria-label-misuse` al replicar el patrón de chips en las 4 tarjetas de IA. Se resolvieron eliminando el `aria-label` de los `ul.chips` y del `ol.timeline`. Validación actual: **0 errores** (detalle en §10.1).
+
 ## 2. Lighthouse
 
 | Preset | Performance | Accesibilidad | Buenas prácticas | SEO | FCP | LCP | CLS | TBT |
@@ -78,3 +80,31 @@ Sin peticiones a terceros. `og.png` (59 KB) solo lo descargan las redes sociales
 - Validación de JSON-LD y OG en herramientas externas tras publicar.
 
 Resuelto el 13/12/2026: existencia de `terraform-k8s-cluster`, `helm-api-config-store`, `podman-micro-services` y `ansible-wordpress` verificada vía API de GitHub; el renombrado previsto en la decisión D4 se descartó (el repositorio permanece como `ansible-wordpress`, y el sitio y el CV ya lo usan con ese nombre).
+
+## 10. Sesión 15/12/2026 — ajustes de IA aplicada y seguridad
+
+### 10.1 Corrección de accesibilidad (`aria-label-misuse`)
+
+- Detectados 9 errores `aria-label-misuse` de `html-validate` (8 `<ul class="chips">` + 1 `<ol class="timeline">`). Origen: el patrón ya existía en la v2.0 (13/11) y la v2.3 (14/12) lo replicó al añadir las 4 tarjetas de IA (de 5 a 9 instancias).
+- Resolución (enfoque A, sin alterar el DOM): eliminado el `aria-label` de las listas. Validación actual: **0 errores** (`exit code 0`).
+
+### 10.2 Contenido: entrada `docling-lab` renombrada
+
+- Título de la tarjeta y del CV cambiado a **"Ingesta documental para RAG con FastAPI, Celery y Docling"** (antes "Pipeline documental asíncrono…").
+- Eliminada la referencia a `n8n-lab` del CV y del sitio; añadido el encuadre RAG (prefijo `search_document`, base de datos vectorial). Actualizados `cv.md`, `index.html`, `llms.txt` y `cv.pdf` (5 páginas).
+
+### 10.3 Repositorio `docling-lab` (externo)
+
+- Historia git reescrita: 22 commits → 13 (eliminadas las referencias a n8n-lab y a su banco de pruebas; mensajes de commit saneados). Publicada con `--force-with-lease`; remoto en sincronía.
+- `pyproject.toml` y `uv.lock` ahora declaran las dependencias reales del servicio (fastapi, celery, redis, docling, torch, transformers…); README actualizado a `uv sync`.
+- Backup local de la historia original: rama `backup-antes-reescritura` (no publicada).
+
+### 10.4 Seguridad
+
+- Claves de la fase RAG (Voyage, Anthropic, Cohere) sustituidas por el patrón `XXX-YY-AACC` en `.env` y en el backup del notebook. Verificado: cero valores reales en disco y cero en historial git.
+
+### 10.5 Pendiente (opcional, fuera del alcance del CV)
+
+- Revocar/rotar las claves viejas en las consolas de Anthropic, Voyage AI y Cohere (aunque ya no estén en disco).
+- Revisar secretos en claro en la infra n8n de `cloud resorts/` (n8n-stack, fwhisper, qdrant, ollama) y el `SUPABASE_KEY` de `api-supabase`.
+- Detalle menor en `docling-lab`: `EmbeddingService` carga `bert-base-uncased` como tokenizador en lugar del de `nomic-embed-text-v1.5`.
