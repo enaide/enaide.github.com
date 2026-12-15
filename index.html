@@ -324,7 +324,7 @@
           <li>Los nodos se coordinan sin SSH entre ellos ni provisioners: el control-plane publica el <em>join command</em> como SecureString en SSM Parameter Store y los workers lo consumen con timeout y comprobación de <code>/healthz</code>.</li>
           <li>El <code>terraform apply</code> no termina hasta que el clúster está validado desde Terraform (SSM, SSH y nodos Ready). Calico vía Tigera operator; estado remoto en S3.</li>
         </ul>
-        <ul class="chips" aria-label="Tecnologías">
+        <ul class="chips">
           <li>Terraform ≥1.6</li><li>provider AWS 6.x</li><li>EC2 Spot</li><li>IAM</li><li>S3</li><li>SSM</li><li>kubeadm</li><li>containerd</li><li>Calico 3.28</li><li>Bash</li>
         </ul>
         <details class="docs">
@@ -352,7 +352,7 @@
           <li>Playbook único con <em>pre-flight</em> (assert de SO y conectividad), hardening de MariaDB (bind local, sin cuentas por defecto, usuario de mínimo privilegio) y verificación end-to-end HTTP 200 con contenido real de BD.</li>
           <li>SELinux activo mediante booleanos persistentes y <code>restorecon</code>; firewalld limitado a http/https; secretos separados en <code>vars/secrets.yml</code>, preparados para Ansible Vault; handlers con <code>flush_handlers</code> para reinicios controlados.</li>
         </ul>
-        <ul class="chips" aria-label="Tecnologías">
+        <ul class="chips">
           <li>Vagrant</li><li>VirtualBox</li><li>RHEL 9</li><li>ansible-core</li><li>Jinja2</li><li>Apache httpd</li><li>PHP-FPM</li><li>MariaDB</li><li>SELinux</li><li>firewalld</li>
         </ul>
         <details class="docs">
@@ -384,7 +384,7 @@
           <li>Arranque <em>fail-fast</em>, apagado ordenado ante SIGTERM/SIGINT con temporizador de seguridad y endpoint <code>/health</code>.</li>
           <li>Chart de Helm con PostgreSQL como dependencia: Secret externo leído como fichero, app con <code>runAsUser</code>, raíz de solo lectura y capabilities eliminadas; upgrades con <code>--dry-run=server</code> y helm-diff.</li>
         </ul>
-        <ul class="chips" aria-label="Tecnologías">
+        <ul class="chips">
           <li>Node.js 24</li><li>Express</li><li>Sequelize</li><li>PostgreSQL 17</li><li>Podman 5</li><li>Dev Containers</li><li>distroless</li><li>Helm 4</li><li>minikube</li><li>Kubernetes</li>
         </ul>
         <details class="docs">
@@ -422,7 +422,7 @@
           <li>Producción sin root en los cuatro stacks: Go en <code>scratch</code> con binario estático; Python con venv copiado a imagen slim; Node con <code>npm ci --omit=dev</code>; .NET con <code>dotnet publish</code> sobre runtime sin SDK.</li>
           <li>Hot reload sobre bind mounts, manejo de señales con <code>init</code> y puertos independientes por stack.</li>
         </ul>
-        <ul class="chips" aria-label="Tecnologías">
+        <ul class="chips">
           <li>.NET 8</li><li>Go 1.27</li><li>Node.js 24</li><li>Python 3.13 / FastAPI</li><li>Alpine</li><li>Debian slim</li><li>Podman</li><li>Compose</li>
         </ul>
         <details class="docs">
@@ -461,7 +461,7 @@
           <li>Fragmentación por tokens con <em>HybridChunker</em> de Docling y un pipeline que encadena conversión y fragmentación; lock de Redis contra lotes concurrentes con respuesta <code>409 Conflict</code>.</li>
           <li>Ingesta para RAG: los embeddings usan el prefijo <code>search_document</code> y quedan listos para indexarse en una base de datos vectorial y recuperarse por similitud.</li>
         </ul>
-        <ul class="chips" aria-label="Tecnologías">
+        <ul class="chips">
           <li>FastAPI</li><li>Celery</li><li>Redis</li><li>Docling</li><li>SmolVLM2</li><li>nomic-embed</li><li>PyTorch</li>
         </ul>
         <details class="docs">
@@ -489,7 +489,7 @@
           <li><code>VectorDB</code> en memoria: embeddings voyage-2 por lotes de 128, similitud por producto punto, caché de consultas y persistencia en pickle.</li>
           <li>El cuaderno documenta el pipeline base (fragmentación por encabezados, embedding y similitud) como punto de partida del patrón de recuperación contextual de Anthropic.</li>
         </ul>
-        <ul class="chips" aria-label="Tecnologías">
+        <ul class="chips">
           <li>Python</li><li>NumPy</li><li>voyage-2</li><li>Anthropic</li><li>RAG</li>
         </ul>
         <details class="docs">
@@ -518,7 +518,7 @@
           <li>Encadenado con LlamaIndex (DoclingReader, VectorStoreIndex) y modelos de Ollama y HuggingFace para consultar el informe en lenguaje natural.</li>
           <li>Con atribución del cuaderno base y las dependencias declaradas que no se usan, documentadas en el README.</li>
         </ul>
-        <ul class="chips" aria-label="Tecnologías">
+        <ul class="chips">
           <li>Docling</li><li>LlamaIndex</li><li>Ollama</li><li>EasyOCR</li><li>Tesseract</li><li>pandas</li>
         </ul>
         <details class="docs">
@@ -546,7 +546,7 @@
           <li>FastAPI con factory de aplicación y <code>lifespan</code>, middleware de logging con <code>request_id</code>, errores tipados y <code>/health</code> que verifica Supabase y Ollama por separado.</li>
           <li>Refactor documentado de la versión monolítica a capas (api, core, models, exceptions), con <code>/search</code>, <code>/embeddings</code> y <code>/search/by_vector</code> bajo <code>/api/v1</code>.</li>
         </ul>
-        <ul class="chips" aria-label="Tecnologías">
+        <ul class="chips">
           <li>FastAPI</li><li>Supabase</li><li>PostgreSQL</li><li>Ollama</li><li>RRF</li><li>httpx</li><li>Pydantic</li>
         </ul>
         <details class="docs">
@@ -619,7 +619,7 @@
   <section class="section container" id="experiencia" aria-labelledby="experiencia-title">
     <h2 id="experiencia-title" class="section__title">Experiencia profesional</h2>
 
-    <ol class="timeline" aria-label="Línea de tiempo, 2007 – 2026">
+    <ol class="timeline">
       <li class="timeline__item timeline__item--dev">
         <span class="timeline__years mono">2007 – 2009</span>
         <span class="timeline__label">Desarrollo de software en Desoft</span>
