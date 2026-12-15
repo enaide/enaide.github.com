@@ -1,23 +1,28 @@
 # Enaide Corrales Fernández
 
-> Ingeniero DevOps Senior en A Coruña, Galicia (España). Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, AWS y RHEL con SELinux activo. Casi dos décadas en TI. En 2025 mantuve una línea propia de laboratorios de IA aplicada sobre documentos, con modelos ejecutados en local.
+> Ingeniero DevOps Senior en A Coruña, Galicia (España), con trayectoria profesional en TI desde 2007 y experiencia en administración de infraestructura desde 2009. Trabajé con AWS en puestos de desarrollo entre 2018 y 2023 y asumí la administración integral de infraestructura cloud durante 2025–2026. Especialización actual en Terraform, Ansible, Kubernetes, Docker Swarm, AWS e IA aplicada.
 
 ## CV
 
-- [CV completo en Markdown](https://enaide.github.io/cv.md): perfil, competencias, proyectos documentados, experiencia y formación.
+- [CV completo en Markdown](https://enaide.github.io/cv.md): perfil, experiencia, proyectos documentados, habilidades y formación.
 - [CV en PDF](https://enaide.github.io/cv.pdf)
 
-## Proyectos de IA aplicada (2025)
+## Experiencia reciente
 
-Laboratorios propios con modelos ejecutados en local siempre que fue posible, documentados en GitHub:
+- **Ingeniero DevOps Senior — Cognidatum (2025–09/2026):** proyecto personal de servicios digitales. Despliegue acumulado de 21 servicios correspondientes a 14 plataformas y componentes con Docker Swarm en 1 VPS de Contabo, gestión con Portainer, proxies Traefik/Nginx, TLS automático, 3 sitios WordPress y servicios PostgreSQL, MariaDB y Redis.
+- **Desarrollador backend — Getronics (06/2024–03/2025):** último puesto como empleado dentro de una empresa, con Generalitat de Catalunya como cliente. Componentes Java 17 y Spring Boot 3.x sobre microservicios desplegados en Kubernetes y Docker.
 
-- [docling-lab](https://github.com/enaide/docling-lab): ingesta documental para RAG con FastAPI, Celery y Redis, workers por recurso, segmentación y embeddings
-- [rag-contextual-retrieval](https://github.com/enaide/rag-contextual-retrieval): recuperación aumentada sobre un corpus de 90 documentos y 737 fragmentos de código
-- [docling-ocr](https://github.com/enaide/docling-ocr): evaluación de Docling como parser de documentos y encadenado con LlamaIndex
-- [api-supabase](https://github.com/enaide/api-supabase): búsqueda híbrida con Reciprocal Rank Fusion sobre Supabase
-- [api-gpu-whisper](https://github.com/enaide/api-gpu-whisper): transcripción de audio con faster-whisper en GPU
-- [docling-translate](https://github.com/enaide/docling-translate): traducción de PDF elemento a elemento con Docling y Ollama
-- [docling-vlm-pipe](https://github.com/enaide/docling-vlm-pipe): OCR con el pipeline VLM de Docling y modelos de visión locales
+## Proyectos de IA aplicada e inferencia local (2025)
+
+Siete repositorios públicos con arquitectura, instrucciones de ejecución, decisiones de diseño y limitaciones documentadas:
+
+- [docling-lab](https://github.com/enaide/docling-lab): API FastAPI de 13 endpoints para ingesta documental RAG, con 2 colas Celery/Redis separadas por CPU y GPU, Docling, captioning, fragmentación y embeddings.
+- [rag-contextual-retrieval](https://github.com/enaide/rag-contextual-retrieval): almacén vectorial para 90 documentos y 737 fragmentos de código, con un conjunto de evaluación preparado de 248 consultas.
+- [api-supabase](https://github.com/enaide/api-supabase): API FastAPI de 6 endpoints con búsqueda híbrida mediante Reciprocal Rank Fusion, Supabase y embeddings locales de 768 dimensiones.
+- [api-gpu-whisper](https://github.com/enaide/api-gpu-whisper): servicio FastAPI dockerizado de transcripción con faster-whisper, CUDA y FP16 para MP3, WAV y MP4.
+- [docling-ocr](https://github.com/enaide/docling-ocr): evaluación de Docling como parser documental y encadenado con LlamaIndex.
+- [docling-translate](https://github.com/enaide/docling-translate): traducción de PDF elemento a elemento con Docling y Ollama, conservando tablas e imágenes.
+- [docling-vlm-pipe](https://github.com/enaide/docling-vlm-pipe): OCR página a página con el pipeline VLM de Docling y 2 modelos de visión locales.
 
 ## Enlaces
 

@@ -1,6 +1,6 @@
 # Enaide Corrales Fernández
 
-Ingeniero DevOps Senior · Terraform · Ansible · Kubernetes · AWS · RHEL con SELinux
+Ingeniero DevOps Senior · Terraform · Ansible · Kubernetes · AWS · IA aplicada
 
 A Coruña, España · Residencia y permiso de trabajo vigentes
 
@@ -10,20 +10,22 @@ ecfcode@gmail.com · +34 644 753 633 · enaide.github.io · linkedin.com/in/enai
 
 ## Extracto profesional
 
-Ingeniero DevOps con casi dos décadas en TI repartidas en cuatro etapas: desarrollé software en Desoft (2007–2009), administré redes, virtualización y servidores Linux y Windows en el sector salud y en CIMEX (2009–2018), construí aplicaciones Java/Spring, Angular y serverless en AWS (2018–2025) y operé la infraestructura cloud de un proyecto personal de servicios digitales (2025–2026). Ese recorrido me dejó una convicción práctica: las plataformas se diseñan mejor cuando uno ha estado en los dos lados, el que despliega y el que opera.
+Ingeniero DevOps Senior con trayectoria profesional en TI desde 2007 y experiencia en administración de infraestructura desde 2009. Trabajé con AWS en puestos de desarrollo entre 2018 y 2023 y asumí la administración integral de infraestructura cloud durante 2025–2026. Mi recorrido combina desarrollo de software, administración de redes y sistemas, y operación de servicios en contenedores.
 
-Construyo entornos reproducibles y seguros por defecto: infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman e imágenes distroless sin root, todo sobre RHEL y Amazon Linux con SELinux activo. Cada decisión de ingeniería queda documentada con su beneficio, sus riesgos abiertos y los pasos pendientes antes de producción. En 2025 mantuve en paralelo una línea de laboratorios de IA aplicada sobre documentos —parsers, OCR con modelos de visión, búsqueda híbrida, recuperación aumentada y transcripción— con los modelos ejecutados en local siempre que fue posible. Estoy en búsqueda activa de mi siguiente posición DevOps en España, con incorporación inmediata.
+En Cognidatum desplegué 21 servicios correspondientes a 14 plataformas y componentes con Docker Swarm en 1 VPS de Contabo. En 2025 desarrollé los proyectos de IA aplicada que documento en 7 repositorios públicos: ingesta documental para RAG, recuperación aumentada, búsqueda híbrida y transcripción en GPU con FastAPI, Celery, Redis, Docling, Ollama y faster-whisper. En 2026 automaticé infraestructura con Terraform y Ansible, construí un clúster Kubernetes de tres nodos en AWS y empaqueté servicios con Podman, Helm e imágenes distroless sin root. Busco una posición DevOps en España con incorporación inmediata.
 
 ---
 
 ## Experiencia profesional
 
-### Administrador de infraestructura cloud — Cognidatum, proyecto personal de servicios digitales
-Galicia, España · 04/2025 – 09/2026
+### Ingeniero DevOps Senior — Cognidatum
+Proyecto personal de servicios digitales · Galicia, España · 2025–09/2026
 
-- Aprovisioné y administré entornos Linux en VPS de Contabo con arquitecturas en contenedores Docker y gestión centralizada en Portainer para las aplicaciones del proyecto, incluidas instancias de WordPress.
-- Configuré Traefik y Nginx como proxies inversos con terminación TLS automática y balanceo de carga para el conjunto de aplicaciones del entorno.
-- Desplegué, securicé y mantuve PostgreSQL, MariaDB y Redis como capa de datos de las aplicaciones.
+- Desplegué y administré a lo largo del proyecto 21 servicios correspondientes a 14 plataformas y componentes con Docker Swarm en 1 VPS de Contabo, gestionados con Portainer y organizados en 3 redes Docker externas.
+- Configuré Traefik v3.4 y Nginx 1.28 como proxies inversos para 14 routers y 15 nombres de host, con redirección de HTTP a HTTPS, terminación TLS y certificados automáticos mediante Let's Encrypt.
+- Desplegué 3 sitios WordPress 6.8.3 con PHP 8.3-FPM —Cognidatum, BuddyPress y La Ponina— con 3 bases de datos lógicas independientes en MariaDB 11.8, volúmenes persistentes, healthchecks, caché FastCGI y limitación de peticiones.
+- Administré 3 servicios de datos —PostgreSQL 17 con pgvector, MariaDB 11.8 y Redis 7— con persistencia y comprobaciones de estado.
+- Implementé n8n en 3 roles especializados —editor, webhook y worker— y desplegué Chatwoot y Typebot con 2 servicios cada uno, además de MinIO, NocoDB, Evolution API y pgAdmin.
 
 ### Desarrollador backend — Getronics (cliente: Generalitat de Catalunya)
 España · 06/2024 – 03/2025
@@ -74,6 +76,42 @@ Holguín, Cuba · 2007 – 2009
 
 ---
 
+## Proyectos de IA aplicada e inferencia local
+
+Proyectos personales realizados en 2025, documentados en 7 repositorios públicos con arquitectura, instrucciones de ejecución, decisiones de diseño y limitaciones conocidas.
+
+### Pipeline de ingesta documental para RAG — docling-lab · 07/2025–09/2025
+Repositorio: [github.com/enaide/docling-lab](https://github.com/enaide/docling-lab)
+
+- Construí una API FastAPI de 13 endpoints para convertir PDF a Markdown e imágenes, generar descripciones de figuras, fragmentar texto y producir embeddings, con 2 colas Celery sobre Redis que separan los trabajos de CPU y GPU.
+- Integré Docling, SmolVLM2-2.2B-Instruct y nomic-embed-text-v1.5, con fragmentación por tokens, liberación del modelo de visión tras 600 segundos de inactividad y un lock distribuido que rechaza lotes concurrentes mediante HTTP 409.
+
+### Recuperación aumentada sobre un corpus de código — rag-contextual-retrieval · 06/2025–07/2025
+Repositorio: [github.com/enaide/rag-contextual-retrieval](https://github.com/enaide/rag-contextual-retrieval)
+
+- Implementé un almacén vectorial con persistencia y caché de consultas para procesar 90 documentos y 737 fragmentos de código en Rust, C/C++ y Java, con embeddings voyage-2 generados en lotes de 128 fragmentos.
+- Preparé un conjunto de evaluación de 248 consultas con documentos y fragmentos dorados, documentando la adaptación del patrón Contextual Retrieval de Anthropic y las métricas pendientes de implementar.
+
+### API de búsqueda híbrida — api-supabase · 06/2025
+Repositorio: [github.com/enaide/api-supabase](https://github.com/enaide/api-supabase)
+
+- Desarrollé una API FastAPI de 6 endpoints que combina búsqueda textual y vectorial sobre Supabase mediante Reciprocal Rank Fusion, con embeddings locales de 768 dimensiones generados con Ollama y nomic-embed-text.
+- Implementé 2 flujos de búsqueda, por texto y por vector, con healthchecks separados para Supabase y Ollama, identificadores de petición y hasta 3 reintentos con retroceso exponencial.
+
+### Servicio de transcripción en GPU — api-gpu-whisper · 05/2025–06/2025
+Repositorio: [github.com/enaide/api-gpu-whisper](https://github.com/enaide/api-gpu-whisper)
+
+- Construí y dockericé un servicio FastAPI de transcripción para 3 formatos de entrada —MP3, WAV y MP4— utilizando faster-whisper sobre CUDA con precisión FP16.
+- Automaticé la normalización del audio a WAV mono de 16 kHz con FFmpeg y añadí validaciones de tipo MIME y extensión antes de ejecutar la inferencia.
+
+### Evaluación de pipelines documentales — 3 laboratorios · 07/2025–08/2025
+Repositorios: [docling-ocr](https://github.com/enaide/docling-ocr), [docling-translate](https://github.com/enaide/docling-translate) y [docling-vlm-pipe](https://github.com/enaide/docling-vlm-pipe)
+
+- Ejecuté 3 laboratorios de procesamiento documental: conversión OCR y consulta mediante LlamaIndex, traducción elemento a elemento del inglés al alemán conservando tablas e imágenes, y OCR página a página mediante el pipeline VLM de Docling.
+- Evalué 2 modelos de visión servidos localmente con Ollama —gemma3:4b y granite3.3— y documenté los artefactos generados, las dependencias no utilizadas y las limitaciones de reproducibilidad.
+
+---
+
 ## Proyectos técnicos
 
 Laboratorios propios, con documentación pública de decisiones, riesgos y limitaciones, en github.com/enaide.
@@ -96,29 +134,7 @@ Empaqueté cuatro stacks (.NET 8, Go 1.27, Node.js 24, Python 3.13/FastAPI) en u
 
 ### Sitio personal estático — enaide.github.io · 11/2026
 
-Construí el sitio que publica este CV en HTML, CSS y JavaScript vanilla, sin frameworks ni dependencias en ejecución: Lighthouse 100 en las cuatro categorías y CLS 0, verificadas en Chromium headless.
-
----
-
-## Proyectos de IA aplicada
-
-Laboratorios propios de 2025 con modelos ejecutados en local siempre que fue posible: conversión y análisis de documentos, búsqueda híbrida, recuperación aumentada y transcripción de audio. Documentados en github.com/enaide.
-
-### Ingesta documental para RAG con FastAPI, Celery y Docling — docling-lab · 07/2025 – 09/2025
-
-Construí el pipeline de ingesta documental de un sistema RAG: convierte PDF a Markdown e imágenes de forma síncrona y por lotes, y encola trabajos asíncronos en Celery con Redis como broker y backend, separando workers de CPU y de GPU por cola (cpu_tasks y gpu_tasks). Añadí captioning de imágenes con SmolVLM2-2.2B-Instruct en GPU, fragmentación por tokens con HybridChunker de Docling y generación de embeddings con nomic-embed-text-v1.5 usando el prefijo `search_document`, dejando los fragmentos listos para indexar en una base de datos vectorial. Implementé un lock de Redis contra lotes concurrentes (409 Conflict) y un trabajo que encadena conversión y fragmentación.
-
-### Recuperación aumentada sobre un corpus de código — rag-contextual-retrieval · 06/2025 – 07/2025
-
-Monté un laboratorio de recuperación aumentada sobre un corpus de 90 documentos y 737 fragmentos de código en varios lenguajes (Rust, C/C++ y Java), con un conjunto de evaluación de 248 consultas con documentos y fragmentos dorados: almacén vectorial en memoria con embeddings voyage-2, similitud por producto punto, caché de consultas y persistencia en pickle. El cuaderno documenta el pipeline base —fragmentación por encabezados, embedding y similitud— como punto de partida del patrón de recuperación contextual de Anthropic, y separa el almacén vectorial en un módulo reutilizable con validación de duplicados.
-
-### Evaluación de pipelines documentales con Docling — docling-ocr / docling-translate / docling-vlm-pipe · 07/2025
-
-Evalué tres enfoques sobre el mismo tipo de entrada: conversión a Markdown con el pipeline clásico de Docling y con su pipeline VLM conectado a un modelo de visión servido por Ollama (gemma3:4b y granite3.3, OCR página a página), traducción elemento a elemento al alemán con granite3.1-dense conservando tablas e imágenes embebidas, y encadenado con LlamaIndex (DoclingReader y VectorStoreIndex) más modelos de Ollama y HuggingFace para consultar un informe en lenguaje natural. Documenté qué opciones del parser cambian el resultado y qué dependencias declaradas del entorno no llegaban a usarse.
-
-### API de búsqueda híbrida sobre Supabase — api-supabase · 06/2025
-
-Desarrollé una API de búsqueda híbrida sobre Supabase: FastAPI con factory de aplicación, lifespan para inicializar clientes, CORS y middleware de logging con identificador de petición, embeddings generados contra Ollama (nomic-embed-text, 768 dimensiones) con reintentos y retroceso exponencial, y fusión de resultados textuales y vectoriales con Reciprocal Rank Fusion mediante la función RPC hybrid_search_v2_with_details. Expuse /search en GET y POST, /embeddings y /search/by_vector bajo el prefijo /api/v1, más un /health que verifica Supabase y Ollama por separado, y refactoricé la primera versión monolítica en capas de api, core, models y exceptions.
+Construí el sitio que publica este CV en HTML, CSS y JavaScript vanilla, sin frameworks ni dependencias en ejecución: Lighthouse 99 en rendimiento móvil y 100 en rendimiento de escritorio, accesibilidad, buenas prácticas y SEO, con CLS 0, verificados en Chromium headless.
 
 ---
 
@@ -126,15 +142,15 @@ Desarrollé una API de búsqueda híbrida sobre Supabase: FastAPI con factory de
 
 - Infraestructura como código: Terraform (1.6+, provider AWS 6.x, backend S3, templatefile, null_resource), Ansible (playbooks, handlers, Vault, idempotencia, ansible-navigator), Vagrant, VirtualBox
 - Kubernetes: kubeadm (control-plane y workers), Helm 4 (charts, dependencias, helm-diff), Calico (Tigera operator, VXLAN), minikube, securityContext endurecido, Secrets
-- Contenedores: Podman rootless (keep-id, SELinux), Docker, Compose (perfiles, healthchecks, userns), Dockerfiles multi-stage, imágenes distroless y scratch, usuarios no root, Dev Containers, Portainer
+- Contenedores: Podman rootless (keep-id, SELinux), Docker, Docker Swarm, Compose (perfiles, healthchecks, userns), Dockerfiles multi-stage, imágenes distroless y scratch, usuarios no root, Dev Containers, Portainer
 - AWS: EC2 (Spot, AMI, user_data, IMDSv2), VPC y Security Groups, IAM de mínimo privilegio (roles, instance profiles), S3, SSM Parameter Store, SQS, Amplify
 - Linux y sistemas: RHEL 9, Fedora, Amazon Linux 2023, CentOS, Ubuntu; SELinux, firewalld, systemd, Bash; VMware vSphere, SAN iSCSI, Windows Server
 - Redes, proxies y TLS: Traefik, Nginx, Apache httpd, PHP-FPM, terminación TLS automática, proxies inversos, balanceo; routers Cisco, NetFlow
 - Bases de datos: PostgreSQL, MariaDB/MySQL, Redis, MongoDB, SQL Server, Oracle (administración, certificación de 40 horas)
-- IA aplicada y documentos: Docling (conversión PDF a Markdown, HybridChunker, exportación de tablas y figuras), LlamaIndex (DoclingReader, VectorStoreIndex), modelos de visión autoalojados (SmolVLM2-2.2B, gemma3, granite-vision), Ollama, embeddings (nomic-embed-text-v1.5, voyage-2), faster-whisper (ASR)
-- Procesamiento asíncrono y búsqueda: Celery (colas por recurso, task routing), Redis (broker, backend, locks distribuidos), búsqueda híbrida con Reciprocal Rank Fusion sobre RPC de Supabase, FastAPI (factory, lifespan, middleware), Pydantic
+- IA aplicada e inferencia local: Docling (conversión PDF a Markdown, HybridChunker, exportación de tablas y figuras), LlamaIndex (DoclingReader, VectorStoreIndex), Ollama, Hugging Face, modelos de visión autoalojados (SmolVLM2-2.2B, gemma3, granite-vision), VLM/OCR, CUDA, FP16, faster-whisper (ASR), FFmpeg, embeddings (nomic-embed-text-v1.5, voyage-2)
+- Procesamiento asíncrono y búsqueda: Celery (colas por recurso, task routing), Redis (broker, backend, locks distribuidos), búsqueda híbrida con Reciprocal Rank Fusion (RRF) sobre RPC de Supabase, FastAPI (factory, lifespan, middleware), Pydantic
 - CI/CD y herramientas: Git, GitHub, Bitbucket, Jenkins, Jira, VS Code
-- Base de desarrollo (2007–2026): Java 17/Spring Boot 3, Node.js 24/Express, Python (Django, FastAPI), Go, C#/.NET, Angular, React, TypeScript, PHP/Laravel, GraphQL
+- Tecnologías de desarrollo: Java 17/Spring Boot 3, Node.js 24/Express, Python (Django, FastAPI), Go, C#/.NET, Angular, React, TypeScript, PHP/Laravel, GraphQL
 
 ---
 

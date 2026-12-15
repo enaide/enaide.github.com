@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Enaide Corrales Fernández · Ingeniero DevOps · Terraform, Kubernetes</title>
-  <meta name="description" content="Ingeniero DevOps Senior en A Coruña. Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, AWS y RHEL con SELinux.">
+  <title>Enaide Corrales Fernández · Ingeniero DevOps Senior · IA aplicada</title>
+  <meta name="description" content="Ingeniero DevOps Senior en A Coruña. Terraform, Ansible, Kubernetes, AWS y 7 repositorios públicos de IA aplicada e inferencia local.">
   <meta name="author" content="Enaide Corrales Fernández">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
@@ -23,16 +23,16 @@
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="enaide.github.io">
-  <meta property="og:title" content="Enaide Corrales Fernández — Ingeniero DevOps">
-  <meta property="og:description" content="Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, AWS y RHEL con SELinux.">
+  <meta property="og:title" content="Enaide Corrales Fernández — Ingeniero DevOps Senior">
+  <meta property="og:description" content="Trayectoria en TI desde 2007. Terraform, Ansible, Kubernetes, AWS y 7 repositorios públicos de IA aplicada e inferencia local.">
   <meta property="og:url" content="https://enaide.github.io/">
   <meta property="og:image" content="https://enaide.github.io/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Monograma EC y el texto: Enaide Corrales Fernández, Ingeniero DevOps">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Enaide Corrales Fernández — Ingeniero DevOps">
-  <meta name="twitter:description" content="Terraform, Ansible, Kubernetes, Podman, AWS, RHEL con SELinux.">
+  <meta name="twitter:title" content="Enaide Corrales Fernández — Ingeniero DevOps Senior">
+  <meta name="twitter:description" content="Terraform, Ansible, Kubernetes, AWS y proyectos públicos de IA aplicada e inferencia local.">
   <meta name="twitter:image" content="https://enaide.github.io/assets/img/og.png">
 
   <script>
@@ -54,7 +54,7 @@
     "givenName": "Enaide",
     "familyName": "Corrales Fernández",
     "jobTitle": "Ingeniero DevOps Senior",
-    "description": "Ingeniero DevOps con casi dos décadas en TI. Infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, todo sobre RHEL, Fedora y Amazon Linux con SELinux activo.",
+    "description": "Ingeniero DevOps Senior con trayectoria profesional en TI desde 2007 y experiencia en administración de infraestructura desde 2009. Proyectos públicos de Terraform, Ansible, Kubernetes, AWS e IA aplicada.",
     "url": "https://enaide.github.io/",
     "image": "https://enaide.github.io/assets/img/foto.png",
     "email": "mailto:ecfcode@gmail.com",
@@ -76,12 +76,13 @@
     ],
     "knowsAbout": [
       "Terraform", "Ansible", "Vagrant", "Kubernetes", "kubeadm", "Helm", "Calico", "minikube",
-      "Podman", "Docker", "Compose", "Dev Containers", "Portainer",
+      "Podman", "Docker", "Docker Swarm", "Compose", "Dev Containers", "Portainer",
       "AWS", "EC2", "VPC", "IAM", "S3", "SSM Parameter Store", "SQS", "Amplify",
       "RHEL", "Fedora", "Amazon Linux", "CentOS", "Ubuntu", "SELinux", "firewalld", "systemd", "Bash",
       "VMware vSphere", "Windows Server",
       "Traefik", "Nginx", "Apache httpd", "TLS",
       "PostgreSQL", "MariaDB", "MySQL", "Redis", "MongoDB", "SQL Server", "Oracle",
+      "IA aplicada", "RAG", "Docling", "LlamaIndex", "Ollama", "faster-whisper", "CUDA", "Supabase",
       "Git", "GitHub", "Bitbucket", "Jenkins", "Jira",
       "Java", "Spring Boot", "Node.js", "Express", "Python", "Django", "FastAPI", "Go", "C#", ".NET",
       "Angular", "React", "TypeScript", "PHP", "Laravel", "GraphQL"
@@ -90,10 +91,6 @@
       "@type": "CollegeOrUniversity",
       "name": "Universidad de Ciencias Informáticas (UCI)",
       "address": { "@type": "PostalAddress", "addressLocality": "La Habana", "addressCountry": "CU" }
-    },
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Cognidatum"
     }
   }
   </script>
@@ -112,9 +109,10 @@
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">Menú</button>
     <ul class="nav__list" id="nav-list">
       <li><a href="#perfil">Perfil</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#competencias">Competencias</a></li>
       <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#proyectos-ia">IA aplicada</a></li>
+      <li><a href="#proyectos">Proyectos técnicos</a></li>
+      <li><a href="#competencias">Competencias</a></li>
       <li><a href="#formacion">Formación</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -130,12 +128,15 @@
   <!-- ============ HERO ============ -->
   <section class="hero container" id="top" aria-labelledby="hero-title">
     <div class="hero__text">
-      <img class="hero__photo" src="assets/img/foto.png" alt="Enaide Corrales Fernández" width="256" height="256" decoding="async" fetchpriority="high">
+      <picture>
+        <source srcset="assets/img/foto.webp" type="image/webp">
+        <img class="hero__photo" src="assets/img/foto.png" alt="Enaide Corrales Fernández" width="256" height="256" decoding="async" fetchpriority="high">
+      </picture>
       <h1 id="hero-title">Enaide Corrales Fernández</h1>
-      <p class="hero__title">Ingeniero DevOps Senior · Infraestructura como código (Terraform, Ansible) · Kubernetes · AWS · Linux RHEL</p>
-      <p class="hero__lead">Esa combinación me permite diseñar plataformas pensando en quien las despliega y en quien las opera.</p>
+      <p class="hero__title">Ingeniero DevOps Senior · Terraform · Ansible · Kubernetes · AWS · IA aplicada</p>
+      <p class="hero__lead">Trayectoria profesional en TI desde 2007 · infraestructura desde 2009 · 7 repositorios públicos de IA aplicada.</p>
       <p class="hero__actions">
-        <a class="btn btn--primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn btn--primary" href="#proyectos-ia">Ver proyectos</a>
         <a class="btn btn--ghost" href="cv.pdf" download="cv-devops-enaide-corrales.pdf">Descargar CV (PDF)</a>
         <a class="btn btn--ghost" href="https://github.com/enaide" rel="me noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>GitHub</a>
       </p>
@@ -297,9 +298,263 @@
   <section class="section container" id="perfil" aria-labelledby="perfil-title">
     <h2 id="perfil-title" class="section__title">Perfil</h2>
     <div class="prose">
-      <p>Ingeniero DevOps con casi dos décadas en TI repartidas en cuatro etapas: desarrollé software en Desoft (2007–2009), administré redes, virtualización y servidores Linux y Windows en el sector salud y en CIMEX (2009–2018), construí aplicaciones Java/Spring, Angular y serverless en AWS (2018–2025) y operé la infraestructura cloud de un proyecto personal de servicios digitales (2025–2026). Esa combinación me permite diseñar plataformas pensando en quien las despliega y en quien las opera. Estoy en búsqueda activa de mi siguiente posición DevOps en España, con incorporación inmediata.</p>
-      <p>Construyo entornos reproducibles y seguros por defecto: infraestructura como código con Terraform y Ansible, clústeres Kubernetes con kubeadm y Helm, contenedores rootless con Podman, imágenes distroless y scratch sin root, todo sobre RHEL, Fedora y Amazon Linux con SELinux activo. Cada decisión de ingeniería queda documentada con su beneficio, sus riesgos abiertos y los pasos pendientes antes de producción. En 2025 mantuve en paralelo una línea de laboratorios de IA aplicada sobre documentos —parsers, OCR con modelos de visión, búsqueda híbrida, recuperación aumentada y transcripción— con los modelos ejecutados en local siempre que fue posible.</p>
+      <p>Ingeniero DevOps Senior con trayectoria profesional en TI desde 2007 y experiencia en administración de infraestructura desde 2009. Trabajé con AWS en puestos de desarrollo entre 2018 y 2023 y asumí la administración integral de infraestructura cloud durante 2025–2026. Mi recorrido combina desarrollo de software, administración de redes y sistemas, y operación de servicios en contenedores.</p>
+      <p>En Cognidatum desplegué 21 servicios correspondientes a 14 plataformas y componentes con Docker Swarm en 1 VPS de Contabo. En 2025 desarrollé los proyectos de IA aplicada que documento en 7 repositorios públicos: ingesta documental para RAG, recuperación aumentada, búsqueda híbrida y transcripción en GPU con FastAPI, Celery, Redis, Docling, Ollama y faster-whisper. En 2026 automaticé infraestructura con Terraform y Ansible, construí un clúster Kubernetes de tres nodos en AWS y empaqueté servicios con Podman, Helm e imágenes distroless sin root. Busco una posición DevOps en España con incorporación inmediata.</p>
     </div>
+  </section>
+
+  <!-- ============ EXPERIENCIA ============ -->
+  <section class="section container" id="experiencia" aria-labelledby="experiencia-title">
+    <h2 id="experiencia-title" class="section__title">Experiencia profesional</h2>
+
+    <ol class="timeline">
+      <li class="timeline__item timeline__item--dev">
+        <span class="timeline__years mono">2007 – 2009</span>
+        <span class="timeline__label">Desarrollo de software en Desoft</span>
+      </li>
+      <li class="timeline__item timeline__item--sys">
+        <span class="timeline__years mono">2009 – 2018</span>
+        <span class="timeline__label">Redes, virtualización y servidores Linux/Windows</span>
+      </li>
+      <li class="timeline__item timeline__item--dev">
+        <span class="timeline__years mono">2018 – 2025</span>
+        <span class="timeline__label">Aplicaciones Java/Spring, Angular y serverless en AWS</span>
+      </li>
+      <li class="timeline__item timeline__item--cloud">
+        <span class="timeline__years mono">2025 – 2026</span>
+        <span class="timeline__label">Infraestructura cloud, DevOps e IA aplicada</span>
+      </li>
+    </ol>
+
+    <article class="job" aria-labelledby="j1-title">
+      <h3 id="j1-title" class="job__title">Ingeniero DevOps Senior <span class="job__org">— Cognidatum</span></h3>
+      <p class="job__meta mono">Proyecto personal de servicios digitales · Galicia, España · 2025–09/2026</p>
+      <ul class="job__list">
+        <li>Desplegué y administré a lo largo del proyecto 21 servicios correspondientes a 14 plataformas y componentes con Docker Swarm en 1 VPS de Contabo, gestionados con Portainer y organizados en 3 redes Docker externas.</li>
+        <li>Configuré Traefik v3.4 y Nginx 1.28 como proxies inversos para 14 routers y 15 nombres de host, con redirección de HTTP a HTTPS, terminación TLS y certificados automáticos mediante Let's Encrypt.</li>
+        <li>Desplegué 3 sitios WordPress 6.8.3 con PHP 8.3-FPM —Cognidatum, BuddyPress y La Ponina— con 3 bases de datos lógicas independientes en MariaDB 11.8, volúmenes persistentes, healthchecks, caché FastCGI y limitación de peticiones.</li>
+        <li>Administré 3 servicios de datos —PostgreSQL 17 con pgvector, MariaDB 11.8 y Redis 7— con persistencia y comprobaciones de estado.</li>
+        <li>Implementé n8n en 3 roles especializados —editor, webhook y worker— y desplegué Chatwoot y Typebot con 2 servicios cada uno, además de MinIO, NocoDB, Evolution API y pgAdmin.</li>
+      </ul>
+      <p class="tech"><span class="tech__label">Tecnologías:</span> Docker Swarm, Portainer, Traefik, Nginx, WordPress, PostgreSQL, MariaDB, Redis, n8n, Chatwoot, Typebot, MinIO</p>
+    </article>
+
+    <article class="job" aria-labelledby="j2-title">
+      <h3 id="j2-title" class="job__title">Desarrollador backend <span class="job__org">— Getronics (cliente: Generalitat de Catalunya)</span></h3>
+      <p class="job__meta mono">España · 06/2024 – 03/2025</p>
+      <ul class="job__list">
+        <li>Desarrollé componentes backend en Java 17 y Spring Boot 3.x con JUnit 5 para el sistema de gestión de expedientes y trámites de inmigración de la Generalitat de Catalunya, sobre microservicios desplegados en Kubernetes y Docker.</li>
+        <li>Cubrí el ciclo completo del componente: análisis de requisitos, diseño, desarrollo, corrección de errores y soporte técnico.</li>
+      </ul>
+    </article>
+
+    <article class="job" aria-labelledby="j3-title">
+      <h3 id="j3-title" class="job__title">Desarrollador web full stack <span class="job__org">— Vortechgroup PCI (cliente: Gobierno de Andalucía)</span></h3>
+      <p class="job__meta mono">España · 08/2023 – 04/2024</p>
+      <ul class="job__list">
+        <li>Desarrollé componentes y APIs con React y Spring Boot 3.x (Spring Data JPA, Spring Security) para el sistema de control horario de recursos humanos del Gobierno de Andalucía, con despliegues en Docker y control de versiones en GitHub.</li>
+        <li>Escribí las consultas SQL del sistema y corregí los errores reportados en producción.</li>
+      </ul>
+    </article>
+
+    <article class="job" aria-labelledby="j4-title">
+      <h3 id="j4-title" class="job__title">Desarrollador Angular senior <span class="job__org">— Datamartin</span></h3>
+      <p class="job__meta mono">Buenos Aires, Argentina · 04/2022 – 06/2023</p>
+      <ul class="job__list">
+        <li>Construí el frontend de Hospitality Concierge, sistema de gestión de citas, con Angular y TypeScript, e integré los servicios AWS (GraphQL, Amplify, S3) que lo respaldaban.</li>
+        <li>Trabajé con integración continua en Jenkins sobre Bitbucket y despliegues en Docker.</li>
+      </ul>
+    </article>
+
+    <article class="job" aria-labelledby="j5-title">
+      <h3 id="j5-title" class="job__title">Ingeniero full stack senior <span class="job__org">— Fivana</span></h3>
+      <p class="job__meta mono">Santiago de Chile · 07/2018 – 04/2022</p>
+      <ul class="job__list">
+        <li>Desarrollé el frontend y el backend del backoffice de factoring para pymes con Angular, TypeScript y Spring Boot 2.x (Spring Data JPA, Spring Security).</li>
+        <li>Di soporte técnico a los microservicios serverless en AWS (GraphQL, Amplify, S3, SQS) que operaban el negocio de financiamiento.</li>
+      </ul>
+    </article>
+
+    <article class="job" aria-labelledby="j6-title">
+      <h3 id="j6-title" class="job__title">Desarrollador móvil <span class="job__org">— Datacimex (Corporación CIMEX)</span></h3>
+      <p class="job__meta mono">La Habana, Cuba · 02/2018 – 06/2018</p>
+      <ul class="job__list">
+        <li>Desarrollé aplicaciones móviles de comercio electrónico para la Corporación CIMEX con Android, Ionic, Angular y PHP/Laravel.</li>
+      </ul>
+    </article>
+
+    <article class="job" aria-labelledby="j7-title">
+      <h3 id="j7-title" class="job__title">Ingeniero de redes TIC y seguridad informática <span class="job__org">— Corporación CIMEX, nodo Holguín</span></h3>
+      <p class="job__meta mono">Holguín, Cuba · 11/2011 – 01/2018</p>
+      <ul class="job__list">
+        <li>Administré la red corporativa de transmisión de datos y servicios de la división Holguín sobre VMware vSphere 5.1 en servidores HP DL380p G8, SAN HP P2000 G3 MSA iSCSI y routers de cinco series Cisco (2811, 1941, 1841, 2600, 1700), con monitorización de tráfico en ManageEngine NetFlow Analyzer.</li>
+        <li>Administré Windows Server 2003 y 2008 R2 con SQL Server 2008 R2, servidores Linux CentOS y Ubuntu, e instalé los sistemas Western Union de la división.</li>
+        <li>Diseñé y desarrollé Western Union Statistic, sistema interno de reportes y distribución de ventas en USD (04/2017 – 11/2017, proyecto de Datacimex), con Python, Django y MongoDB.</li>
+        <li>Obtuve la máxima calificación en las auditorías de seguridad del OSRI en todos los departamentos auditados de la división.</li>
+      </ul>
+    </article>
+
+    <article class="job" aria-labelledby="j8-title">
+      <h3 id="j8-title" class="job__title">Administrador de redes <span class="job__org">— Dirección Provincial de Salud</span></h3>
+      <p class="job__meta mono">Holguín, Cuba · 2009 – 2011</p>
+      <ul class="job__list">
+        <li>Administré los servidores Linux y Windows y la red de datos que conectaba los centros de salud de la provincia.</li>
+      </ul>
+    </article>
+
+    <article class="job" aria-labelledby="j9-title">
+      <h3 id="j9-title" class="job__title">Analista de sistemas y desarrollador de software <span class="job__org">— Desoft, sucursal Holguín</span></h3>
+      <p class="job__meta mono">Holguín, Cuba · 2007 – 2009</p>
+      <ul class="job__list">
+        <li>Desarrollé aplicaciones de escritorio y web en Java/Spring, PHP (Symfony, Drupal, CakePHP) y C#/ASP.NET, con modelado UML.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ============ PROYECTOS IA ============ -->
+  <section class="section container" id="proyectos-ia" aria-labelledby="proyectos-ia-title">
+    <h2 id="proyectos-ia-title" class="section__title">Proyectos de IA aplicada e inferencia local <span class="section__sub">7 repositorios públicos · proyectos 2025</span></h2>
+    <p class="section__lead">Proyectos personales realizados en 2025, documentados en 7 repositorios públicos con arquitectura, instrucciones de ejecución, decisiones de diseño y limitaciones conocidas.</p>
+
+    <div class="cards">
+
+      <article class="card" aria-labelledby="ia1-title">
+        <header class="card__head">
+          <a class="card__repo mono" href="https://github.com/enaide/docling-lab" rel="noopener">docling-lab</a>
+          <span class="card__icons" aria-hidden="true">
+            <svg class="icon"><use href="#i-python"/></svg>
+          </span>
+        </header>
+        <p class="card__eyebrow mono">07/2025–09/2025 · FastAPI · Celery · Redis</p>
+        <h3 id="ia1-title" class="card__title">Pipeline de ingesta documental para RAG</h3>
+        <ul class="card__list">
+          <li>Construí una API FastAPI de 13 endpoints para convertir PDF a Markdown e imágenes, generar descripciones de figuras, fragmentar texto y producir embeddings, con 2 colas Celery sobre Redis que separan los trabajos de CPU y GPU.</li>
+          <li>Integré Docling, SmolVLM2-2.2B-Instruct y nomic-embed-text-v1.5, con fragmentación por tokens, liberación del modelo de visión tras 600 segundos de inactividad y un lock distribuido que rechaza lotes concurrentes mediante HTTP 409.</li>
+        </ul>
+        <ul class="chips">
+          <li>FastAPI</li><li>Celery</li><li>Redis</li><li>Docling</li><li>SmolVLM2</li><li>nomic-embed</li><li>PyTorch</li>
+        </ul>
+        <details class="docs">
+          <summary>Documentación del proyecto</summary>
+          <ul class="docs__list">
+            <li><a href="https://github.com/enaide/docling-lab#2-arquitectura" rel="noopener">Arquitectura</a></li>
+            <li><a href="https://github.com/enaide/docling-lab#5-decisiones-de-diseño" rel="noopener">Decisiones de diseño</a></li>
+            <li><a href="https://github.com/enaide/docling-lab#6-limitaciones-conocidas" rel="noopener">Limitaciones conocidas</a></li>
+          </ul>
+        </details>
+        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/docling-lab" rel="noopener">Ver repositorio →</a></p>
+      </article>
+
+      <article class="card" aria-labelledby="ia2-title">
+        <header class="card__head">
+          <a class="card__repo mono" href="https://github.com/enaide/rag-contextual-retrieval" rel="noopener">rag-contextual-retrieval</a>
+          <span class="card__icons" aria-hidden="true">
+            <svg class="icon"><use href="#i-python"/></svg>
+          </span>
+        </header>
+        <p class="card__eyebrow mono">06/2025–07/2025 · RAG · embeddings · evaluación</p>
+        <h3 id="ia2-title" class="card__title">Recuperación aumentada sobre un corpus de código</h3>
+        <ul class="card__list">
+          <li>Implementé un almacén vectorial con persistencia y caché de consultas para procesar 90 documentos y 737 fragmentos de código en Rust, C/C++ y Java, con embeddings voyage-2 generados en lotes de 128 fragmentos.</li>
+          <li>Preparé un conjunto de evaluación de 248 consultas con documentos y fragmentos dorados, documentando la adaptación del patrón Contextual Retrieval de Anthropic y las métricas pendientes de implementar.</li>
+        </ul>
+        <ul class="chips">
+          <li>Python</li><li>NumPy</li><li>voyage-2</li><li>Anthropic</li><li>RAG</li>
+        </ul>
+        <details class="docs">
+          <summary>Documentación del proyecto</summary>
+          <ul class="docs__list">
+            <li><a href="https://github.com/enaide/rag-contextual-retrieval#2-datos" rel="noopener">Datos del corpus</a></li>
+            <li><a href="https://github.com/enaide/rag-contextual-retrieval#5-decisiones-de-diseño" rel="noopener">Decisiones de diseño</a></li>
+            <li><a href="https://github.com/enaide/rag-contextual-retrieval#6-limitaciones" rel="noopener">Limitaciones</a></li>
+          </ul>
+        </details>
+        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/rag-contextual-retrieval" rel="noopener">Ver repositorio →</a></p>
+      </article>
+
+      <article class="card" aria-labelledby="ia3-title">
+        <header class="card__head">
+          <a class="card__repo mono" href="https://github.com/enaide/docling-ocr" rel="noopener">docling-ocr</a>
+          <span class="card__icons" aria-hidden="true">
+            <svg class="icon"><use href="#i-python"/></svg>
+          </span>
+        </header>
+        <p class="card__eyebrow mono">07/2025–08/2025 · Docling · LlamaIndex · evaluación</p>
+        <h3 id="ia3-title" class="card__title">Evaluación de pipelines documentales</h3>
+        <ul class="card__list">
+          <li>Ejecuté 3 laboratorios de procesamiento documental: conversión OCR y consulta mediante LlamaIndex, traducción elemento a elemento del inglés al alemán conservando tablas e imágenes, y OCR página a página mediante el pipeline VLM de Docling.</li>
+          <li>Evalué 2 modelos de visión servidos localmente con Ollama —gemma3:4b y granite3.3— y documenté los artefactos generados, las dependencias no utilizadas y las limitaciones de reproducibilidad.</li>
+        </ul>
+        <ul class="chips">
+          <li>Docling</li><li>LlamaIndex</li><li>Ollama</li><li>EasyOCR</li><li>Tesseract</li><li>pandas</li>
+        </ul>
+        <details class="docs">
+          <summary>Documentación del proyecto</summary>
+          <ul class="docs__list">
+            <li><a href="https://github.com/enaide/docling-ocr#1-qué-se-evalúa" rel="noopener">Qué se evalúa</a></li>
+            <li><a href="https://github.com/enaide/docling-ocr#5-dependencias-declaradas-que-no-se-usan" rel="noopener">Dependencias declaradas que no se usan</a></li>
+            <li><a href="https://github.com/enaide/docling-ocr#6-limitaciones" rel="noopener">Limitaciones</a></li>
+          </ul>
+        </details>
+        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/docling-ocr" rel="noopener">Ver repositorio →</a></p>
+      </article>
+
+      <article class="card" aria-labelledby="ia4-title">
+        <header class="card__head">
+          <a class="card__repo mono" href="https://github.com/enaide/api-supabase" rel="noopener">api-supabase</a>
+          <span class="card__icons" aria-hidden="true">
+            <svg class="icon"><use href="#i-python"/></svg>
+          </span>
+        </header>
+        <p class="card__eyebrow mono">06/2025 · FastAPI · Supabase · RRF</p>
+        <h3 id="ia4-title" class="card__title">API de búsqueda híbrida</h3>
+        <ul class="card__list">
+          <li>Desarrollé una API FastAPI de 6 endpoints que combina búsqueda textual y vectorial sobre Supabase mediante Reciprocal Rank Fusion, con embeddings locales de 768 dimensiones generados con Ollama y nomic-embed-text.</li>
+          <li>Implementé 2 flujos de búsqueda, por texto y por vector, con healthchecks separados para Supabase y Ollama, identificadores de petición y hasta 3 reintentos con retroceso exponencial.</li>
+        </ul>
+        <ul class="chips">
+          <li>FastAPI</li><li>Supabase</li><li>PostgreSQL</li><li>Ollama</li><li>RRF</li><li>httpx</li><li>Pydantic</li>
+        </ul>
+        <details class="docs">
+          <summary>Documentación del proyecto</summary>
+          <ul class="docs__list">
+            <li><a href="https://github.com/enaide/api-supabase#2-flujo" rel="noopener">Flujo de búsqueda</a></li>
+            <li><a href="https://github.com/enaide/api-supabase#5-decisiones-de-diseño" rel="noopener">Decisiones de diseño</a></li>
+            <li><a href="https://github.com/enaide/api-supabase#6-limitaciones" rel="noopener">Limitaciones</a></li>
+          </ul>
+        </details>
+        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/api-supabase" rel="noopener">Ver repositorio →</a></p>
+      </article>
+
+      <article class="card" aria-labelledby="ia5-title">
+        <header class="card__head">
+          <a class="card__repo mono" href="https://github.com/enaide/api-gpu-whisper" rel="noopener">api-gpu-whisper</a>
+          <span class="card__icons" aria-hidden="true">
+            <svg class="icon"><use href="#i-python"/></svg>
+          </span>
+        </header>
+        <p class="card__eyebrow mono">05/2025–06/2025 · FastAPI · CUDA · faster-whisper</p>
+        <h3 id="ia5-title" class="card__title">Servicio de transcripción en GPU</h3>
+        <ul class="card__list">
+          <li>Construí y dockericé un servicio FastAPI de transcripción para 3 formatos de entrada —MP3, WAV y MP4— utilizando faster-whisper sobre CUDA con precisión FP16.</li>
+          <li>Automaticé la normalización del audio a WAV mono de 16 kHz con FFmpeg y añadí validaciones de tipo MIME y extensión antes de ejecutar la inferencia.</li>
+        </ul>
+        <ul class="chips">
+          <li>FastAPI</li><li>faster-whisper</li><li>CUDA</li><li>FP16</li><li>FFmpeg</li><li>Docker</li>
+        </ul>
+        <details class="docs">
+          <summary>Documentación del proyecto</summary>
+          <ul class="docs__list">
+            <li><a href="https://github.com/enaide/api-gpu-whisper#1-api" rel="noopener">API</a></li>
+            <li><a href="https://github.com/enaide/api-gpu-whisper#5-decisiones-de-diseño" rel="noopener">Decisiones de diseño</a></li>
+            <li><a href="https://github.com/enaide/api-gpu-whisper#6-limitaciones" rel="noopener">Limitaciones</a></li>
+          </ul>
+        </details>
+        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/api-gpu-whisper" rel="noopener">Ver repositorio →</a></p>
+      </article>
+
+    </div>
+    <p class="section__lead">Repositorios del bloque de evaluación documental: <a class="mono" href="https://github.com/enaide/docling-translate" rel="noopener">docling-translate</a> · traducción de PDF elemento a elemento — <a class="mono" href="https://github.com/enaide/docling-vlm-pipe" rel="noopener">docling-vlm-pipe</a> · OCR con pipeline VLM.</p>
   </section>
 
   <!-- ============ PROYECTOS ============ -->
@@ -439,131 +694,6 @@
     </div>
   </section>
 
-  <!-- ============ PROYECTOS IA ============ -->
-  <section class="section container" id="proyectos-ia" aria-labelledby="proyectos-ia-title">
-    <h2 id="proyectos-ia-title" class="section__title">Proyectos de IA aplicada <span class="section__sub">laboratorios 2025 · modelos en local</span></h2>
-    <p class="section__lead">Laboratorios propios de 2025 con modelos ejecutados en local siempre que fue posible: conversión y análisis de documentos, búsqueda híbrida, recuperación aumentada y transcripción de audio.</p>
-
-    <div class="cards">
-
-      <article class="card" aria-labelledby="ia1-title">
-        <header class="card__head">
-          <a class="card__repo mono" href="https://github.com/enaide/docling-lab" rel="noopener">docling-lab</a>
-          <span class="card__icons" aria-hidden="true">
-            <svg class="icon"><use href="#i-python"/></svg>
-          </span>
-        </header>
-        <p class="card__eyebrow mono">FastAPI · Celery · Redis</p>
-        <h3 id="ia1-title" class="card__title">Ingesta documental para RAG con FastAPI, Celery y Docling</h3>
-        <ul class="card__list">
-          <li>Conversión de PDF a Markdown e imágenes, síncrona y por lotes, con trabajos asíncronos en Celery sobre Redis como broker y backend; estado consultable por <code>job_id</code>.</li>
-          <li>Dos colas por recurso (<code>cpu_tasks</code> / <code>gpu_tasks</code>): el worker de CPU arranca con CUDA oculta; el de GPU genera descripciones de imágenes con SmolVLM2-2.2B-Instruct y embeddings con nomic-embed-text-v1.5.</li>
-          <li>Fragmentación por tokens con <em>HybridChunker</em> de Docling y un pipeline que encadena conversión y fragmentación; lock de Redis contra lotes concurrentes con respuesta <code>409 Conflict</code>.</li>
-          <li>Ingesta para RAG: los embeddings usan el prefijo <code>search_document</code> y quedan listos para indexarse en una base de datos vectorial y recuperarse por similitud.</li>
-        </ul>
-        <ul class="chips">
-          <li>FastAPI</li><li>Celery</li><li>Redis</li><li>Docling</li><li>SmolVLM2</li><li>nomic-embed</li><li>PyTorch</li>
-        </ul>
-        <details class="docs">
-          <summary>Documentación del proyecto</summary>
-          <ul class="docs__list">
-            <li><a href="https://github.com/enaide/docling-lab#2-arquitectura" rel="noopener">Arquitectura</a></li>
-            <li><a href="https://github.com/enaide/docling-lab#5-decisiones-de-diseño" rel="noopener">Decisiones de diseño</a></li>
-            <li><a href="https://github.com/enaide/docling-lab#6-limitaciones-conocidas" rel="noopener">Limitaciones conocidas</a></li>
-          </ul>
-        </details>
-        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/docling-lab" rel="noopener">Ver repositorio →</a></p>
-      </article>
-
-      <article class="card" aria-labelledby="ia2-title">
-        <header class="card__head">
-          <a class="card__repo mono" href="https://github.com/enaide/rag-contextual-retrieval" rel="noopener">rag-contextual-retrieval</a>
-          <span class="card__icons" aria-hidden="true">
-            <svg class="icon"><use href="#i-python"/></svg>
-          </span>
-        </header>
-        <p class="card__eyebrow mono">RAG · embeddings · evaluación</p>
-        <h3 id="ia2-title" class="card__title">Recuperación aumentada sobre un corpus de código</h3>
-        <ul class="card__list">
-          <li>Corpus de 90 documentos y 737 fragmentos de código (Rust, C/C++, Java) con conjunto de evaluación de 248 consultas y fragmentos dorados.</li>
-          <li><code>VectorDB</code> en memoria: embeddings voyage-2 por lotes de 128, similitud por producto punto, caché de consultas y persistencia en pickle.</li>
-          <li>El cuaderno documenta el pipeline base (fragmentación por encabezados, embedding y similitud) como punto de partida del patrón de recuperación contextual de Anthropic.</li>
-        </ul>
-        <ul class="chips">
-          <li>Python</li><li>NumPy</li><li>voyage-2</li><li>Anthropic</li><li>RAG</li>
-        </ul>
-        <details class="docs">
-          <summary>Documentación del proyecto</summary>
-          <ul class="docs__list">
-            <li><a href="https://github.com/enaide/rag-contextual-retrieval#2-datos" rel="noopener">Datos del corpus</a></li>
-            <li><a href="https://github.com/enaide/rag-contextual-retrieval#5-decisiones-de-diseño" rel="noopener">Decisiones de diseño</a></li>
-            <li><a href="https://github.com/enaide/rag-contextual-retrieval#6-limitaciones" rel="noopener">Limitaciones</a></li>
-          </ul>
-        </details>
-        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/rag-contextual-retrieval" rel="noopener">Ver repositorio →</a></p>
-      </article>
-
-      <article class="card" aria-labelledby="ia3-title">
-        <header class="card__head">
-          <a class="card__repo mono" href="https://github.com/enaide/docling-ocr" rel="noopener">docling-ocr</a>
-          <span class="card__icons" aria-hidden="true">
-            <svg class="icon"><use href="#i-python"/></svg>
-          </span>
-        </header>
-        <p class="card__eyebrow mono">Docling · LlamaIndex · evaluación</p>
-        <h3 id="ia3-title" class="card__title">Evaluación de Docling como parser de documentos</h3>
-        <ul class="card__list">
-          <li>Parser por defecto frente a opciones avanzadas (OCR con EasyOCR y Tesseract, estructura de tablas, perfilado de tiempos) sobre un informe corporativo, con artefactos comparados.</li>
-          <li>Exportación de figuras con imágenes embebidas y de tablas a pandas, decodificación de imágenes en base64 y fragmentación del Markdown resultante.</li>
-          <li>Encadenado con LlamaIndex (DoclingReader, VectorStoreIndex) y modelos de Ollama y HuggingFace para consultar el informe en lenguaje natural.</li>
-          <li>Con atribución del cuaderno base y las dependencias declaradas que no se usan, documentadas en el README.</li>
-        </ul>
-        <ul class="chips">
-          <li>Docling</li><li>LlamaIndex</li><li>Ollama</li><li>EasyOCR</li><li>Tesseract</li><li>pandas</li>
-        </ul>
-        <details class="docs">
-          <summary>Documentación del proyecto</summary>
-          <ul class="docs__list">
-            <li><a href="https://github.com/enaide/docling-ocr#1-qué-se-evalúa" rel="noopener">Qué se evalúa</a></li>
-            <li><a href="https://github.com/enaide/docling-ocr#5-dependencias-declaradas-que-no-se-usan" rel="noopener">Dependencias declaradas que no se usan</a></li>
-            <li><a href="https://github.com/enaide/docling-ocr#6-limitaciones" rel="noopener">Limitaciones</a></li>
-          </ul>
-        </details>
-        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/docling-ocr" rel="noopener">Ver repositorio →</a></p>
-      </article>
-
-      <article class="card" aria-labelledby="ia4-title">
-        <header class="card__head">
-          <a class="card__repo mono" href="https://github.com/enaide/api-supabase" rel="noopener">api-supabase</a>
-          <span class="card__icons" aria-hidden="true">
-            <svg class="icon"><use href="#i-python"/></svg>
-          </span>
-        </header>
-        <p class="card__eyebrow mono">FastAPI · Supabase · RRF</p>
-        <h3 id="ia4-title" class="card__title">API de búsqueda híbrida sobre Supabase</h3>
-        <ul class="card__list">
-          <li>Búsqueda híbrida de texto completo y vectorial fusionada con Reciprocal Rank Fusion dentro de PostgreSQL mediante RPC; embeddings contra Ollama (nomic-embed-text, 768 dimensiones) con reintentos y retroceso exponencial.</li>
-          <li>FastAPI con factory de aplicación y <code>lifespan</code>, middleware de logging con <code>request_id</code>, errores tipados y <code>/health</code> que verifica Supabase y Ollama por separado.</li>
-          <li>Refactor documentado de la versión monolítica a capas (api, core, models, exceptions), con <code>/search</code>, <code>/embeddings</code> y <code>/search/by_vector</code> bajo <code>/api/v1</code>.</li>
-        </ul>
-        <ul class="chips">
-          <li>FastAPI</li><li>Supabase</li><li>PostgreSQL</li><li>Ollama</li><li>RRF</li><li>httpx</li><li>Pydantic</li>
-        </ul>
-        <details class="docs">
-          <summary>Documentación del proyecto</summary>
-          <ul class="docs__list">
-            <li><a href="https://github.com/enaide/api-supabase#2-flujo" rel="noopener">Flujo de búsqueda</a></li>
-            <li><a href="https://github.com/enaide/api-supabase#5-decisiones-de-diseño" rel="noopener">Decisiones de diseño</a></li>
-            <li><a href="https://github.com/enaide/api-supabase#6-limitaciones" rel="noopener">Limitaciones</a></li>
-          </ul>
-        </details>
-        <p class="card__actions"><a class="btn btn--ghost" href="https://github.com/enaide/api-supabase" rel="noopener">Ver repositorio →</a></p>
-      </article>
-
-    </div>
-    <p class="section__lead">También del bloque, con README público: <a class="mono" href="https://github.com/enaide/api-gpu-whisper" rel="noopener">api-gpu-whisper</a> · transcripción de audio con faster-whisper en GPU — <a class="mono" href="https://github.com/enaide/docling-translate" rel="noopener">docling-translate</a> · traducción de PDF elemento a elemento — <a class="mono" href="https://github.com/enaide/docling-vlm-pipe" rel="noopener">docling-vlm-pipe</a> · OCR con pipeline VLM.</p>
-  </section>
-
   <!-- ============ COMPETENCIAS ============ -->
   <section class="section container" id="competencias" aria-labelledby="competencias-title">
     <h2 id="competencias-title" class="section__title">Competencias técnicas</h2>
@@ -578,7 +708,7 @@
       </div>
       <div class="skill">
         <dt><span class="skill__icons" aria-hidden="true"><svg class="icon"><use href="#i-podman"/></svg><svg class="icon"><use href="#i-docker"/></svg></span>Contenedores</dt>
-        <dd>Podman rootless (<code>keep-id</code>, SELinux <code>:Z</code>), Docker, Compose (perfiles, healthchecks, userns), Dockerfiles multi-stage, imágenes distroless y scratch, usuarios no-root, Dev Containers, Portainer</dd>
+        <dd>Podman rootless (<code>keep-id</code>, SELinux <code>:Z</code>), Docker, Docker Swarm, Compose (perfiles, healthchecks, userns), Dockerfiles multi-stage, imágenes distroless y scratch, usuarios no-root, Dev Containers, Portainer</dd>
       </div>
       <div class="skill">
         <dt><span class="skill__icons" aria-hidden="true"><svg class="icon"><use href="#i-aws"/></svg></span>AWS</dt>
@@ -597,97 +727,22 @@
         <dd>PostgreSQL, MariaDB/MySQL, Redis, MongoDB, SQL Server, Oracle (administración, curso 2026)</dd>
       </div>
       <div class="skill">
-        <dt><span class="skill__icons" aria-hidden="true"><svg class="icon"><use href="#i-python"/></svg></span>IA aplicada y documentos</dt>
-        <dd>Docling (conversión PDF a Markdown, HybridChunker, exportación de tablas y figuras), LlamaIndex (DoclingReader, VectorStoreIndex), modelos de visión autoalojados (SmolVLM2-2.2B, gemma3, granite-vision), Ollama, embeddings (nomic-embed-text-v1.5, voyage-2), faster-whisper (ASR)</dd>
+        <dt><span class="skill__icons" aria-hidden="true"><svg class="icon"><use href="#i-python"/></svg></span>IA aplicada e inferencia local</dt>
+        <dd>Docling (conversión PDF a Markdown, HybridChunker, exportación de tablas y figuras), LlamaIndex (DoclingReader, VectorStoreIndex), Ollama, Hugging Face, modelos de visión autoalojados (SmolVLM2-2.2B, gemma3, granite-vision), VLM/OCR, CUDA, FP16, faster-whisper (ASR), FFmpeg, embeddings (nomic-embed-text-v1.5, voyage-2)</dd>
       </div>
       <div class="skill">
         <dt>Procesamiento asíncrono y búsqueda</dt>
-        <dd>Celery (colas por recurso, task routing), Redis (broker, backend, locks distribuidos), búsqueda híbrida con Reciprocal Rank Fusion sobre RPC de Supabase, FastAPI (factory, lifespan, middleware), Pydantic</dd>
+        <dd>Celery (colas por recurso, task routing), Redis (broker, backend, locks distribuidos), búsqueda híbrida con Reciprocal Rank Fusion (RRF) sobre RPC de Supabase, FastAPI (factory, lifespan, middleware), Pydantic</dd>
       </div>
       <div class="skill">
         <dt><span class="skill__icons" aria-hidden="true"><svg class="icon"><use href="#i-git"/></svg><svg class="icon"><use href="#i-github"/></svg></span>CI/CD y herramientas</dt>
         <dd>Git, GitHub, Bitbucket, Jenkins, Jira, podman-compose, VS Code</dd>
       </div>
       <div class="skill">
-        <dt><span class="skill__icons" aria-hidden="true"><svg class="icon"><use href="#i-java"/></svg><svg class="icon"><use href="#i-python"/></svg><svg class="icon"><use href="#i-go"/></svg><svg class="icon"><use href="#i-csharp"/></svg><svg class="icon"><use href="#i-typescript"/></svg></span>Desarrollo (base previa)</dt>
+        <dt><span class="skill__icons" aria-hidden="true"><svg class="icon"><use href="#i-java"/></svg><svg class="icon"><use href="#i-python"/></svg><svg class="icon"><use href="#i-go"/></svg><svg class="icon"><use href="#i-csharp"/></svg><svg class="icon"><use href="#i-typescript"/></svg></span>Tecnologías de desarrollo</dt>
         <dd>Java 17 / Spring Boot 3, Node.js 24 / Express, Python (Django, FastAPI), Go, C# / .NET, Angular, React, TypeScript, PHP / Laravel, GraphQL</dd>
       </div>
     </dl>
-  </section>
-
-  <!-- ============ EXPERIENCIA ============ -->
-  <section class="section container" id="experiencia" aria-labelledby="experiencia-title">
-    <h2 id="experiencia-title" class="section__title">Experiencia profesional</h2>
-
-    <ol class="timeline">
-      <li class="timeline__item timeline__item--dev">
-        <span class="timeline__years mono">2007 – 2009</span>
-        <span class="timeline__label">Desarrollo de software en Desoft</span>
-      </li>
-      <li class="timeline__item timeline__item--sys">
-        <span class="timeline__years mono">2009 – 2018</span>
-        <span class="timeline__label">Redes, virtualización y servidores Linux/Windows</span>
-      </li>
-      <li class="timeline__item timeline__item--dev">
-        <span class="timeline__years mono">2018 – 2025</span>
-        <span class="timeline__label">Aplicaciones Java/Spring, Angular y serverless en AWS</span>
-      </li>
-      <li class="timeline__item timeline__item--cloud">
-        <span class="timeline__years mono">2025 – 2026</span>
-        <span class="timeline__label">Infraestructura cloud y entornos en contenedores</span>
-      </li>
-    </ol>
-
-    <article class="job" aria-labelledby="j1-title">
-      <h3 id="j1-title" class="job__title">Administrador de infraestructura cloud <span class="job__org">— Cognidatum, proyecto personal de servicios digitales</span></h3>
-      <p class="job__meta mono">Galicia, España · 04/2025 – 09/2026</p>
-      <ul class="job__list">
-        <li>Diseño, aprovisionamiento y mantenimiento de entornos Linux en VPS (Contabo).</li>
-        <li>Arquitecturas en contenedores con Docker y gestión centralizada con Portainer.</li>
-        <li>Traefik y Nginx como proxies inversos con terminación TLS automática y balanceo para varias aplicaciones, incluidas instancias de WordPress.</li>
-        <li>Despliegue, securización y mantenimiento de PostgreSQL, MariaDB y Redis.</li>
-      </ul>
-      <p class="tech"><span class="tech__label">Tecnologías:</span> Linux, Docker, Portainer, Traefik, Nginx, TLS, WordPress, PostgreSQL, MariaDB, Redis</p>
-    </article>
-
-    <article class="job" aria-labelledby="j2-title">
-      <h3 id="j2-title" class="job__title">Desarrollo backend y full stack sobre contenedores y AWS</h3>
-      <p class="job__meta mono">2018 – 2025</p>
-      <p class="job__note">Casi siete años construyendo aplicaciones que se desplegaban en Docker, Kubernetes y AWS, lo que da contexto directo sobre qué necesita un equipo de desarrollo de la plataforma.</p>
-      <ul class="job__entries">
-        <li>
-          <p class="entry__head"><strong>Getronics</strong> <span class="entry__ctx">(cliente: Generalitat de Catalunya)</span> · Desarrollador backend <span class="entry__dates mono">06/2024 – 03/2025</span></p>
-          <p>Gestión de expedientes y trámites de inmigración: análisis de requisitos, diseño y desarrollo de componentes, corrección de errores y soporte técnico. <em class="entry__stack">Java 17, Spring Boot 3.x, JUnit 5, microservicios, Kubernetes, Docker, Git.</em></p>
-        </li>
-        <li>
-          <p class="entry__head"><strong>Vortechgroup PCI</strong> <span class="entry__ctx">(cliente: Gobierno de Andalucía)</span> · Desarrollador web full stack <span class="entry__dates mono">08/2023 – 04/2024</span></p>
-          <p>Sistema de control horario de RR. HH.: componentes, APIs, consultas SQL y corrección de errores. <em class="entry__stack">React, Java 17, Spring Boot 3.x, Spring Data JPA, Spring Security, Docker, GitHub.</em></p>
-        </li>
-        <li>
-          <p class="entry__head"><strong>Datamartin</strong> <span class="entry__ctx">(consultora canadiense)</span> · Desarrollador Angular senior · Buenos Aires <span class="entry__dates mono">04/2022 – 06/2023</span></p>
-          <p>Hospitality Concierge, sistema de gestión de citas: frontend Angular e integración con AWS. <em class="entry__stack">Angular, TypeScript, AWS (GraphQL, Amplify, S3), Docker, Jenkins, Bitbucket.</em></p>
-        </li>
-        <li>
-          <p class="entry__head"><strong>Fivana</strong> <span class="entry__ctx">(financiación para pymes)</span> · Ingeniero full stack senior · Santiago de Chile <span class="entry__dates mono">07/2018 – 04/2022</span></p>
-          <p>Backoffice de factoring: desarrollo frontend y backend y soporte técnico de microservicios serverless en AWS. <em class="entry__stack">Angular, TypeScript, Spring Boot 2.x, Spring Data JPA, Spring Security, AWS (GraphQL, Amplify, S3, SQS).</em></p>
-        </li>
-        <li>
-          <p class="entry__head"><strong>Datacimex</strong> <span class="entry__ctx">(Corporación CIMEX)</span> · Desarrollador móvil y full stack · Cuba <span class="entry__dates mono">2017 – 2018</span></p>
-          <p>Aplicaciones móviles de comercio electrónico y sistema de reportes Western Union Statistic. <em class="entry__stack">Android, Ionic, Angular, PHP/Laravel, Python, Django, MongoDB.</em></p>
-        </li>
-      </ul>
-    </article>
-
-    <article class="job" aria-labelledby="j3-title">
-      <h3 id="j3-title" class="job__title">Ingeniero de redes TIC y seguridad informática <span class="job__org">— Corporación CIMEX, nodo Holguín</span></h3>
-      <p class="job__meta mono">Holguín, Cuba · 11/2011 – 01/2018</p>
-      <ul class="job__list">
-        <li>Administración de una red corporativa de transmisión de datos y servicios; máxima calificación en auditorías de seguridad del OSRI en todos los departamentos auditados de la división.</li>
-        <li>Virtualización con VMware vSphere 5.1 en HP DL380p G8 y SAN HP P2000 G3 MSA iSCSI; routers Cisco 2811/1941/1841/2600/1700; monitorización con ManageEngine NetFlow Analyzer.</li>
-        <li>Windows Server 2003/2008 R2 con SQL Server 2008 R2; servidores Linux CentOS y Ubuntu; instalación de sistemas Western Union.</li>
-      </ul>
-      <p class="tech"><span class="tech__label">Tecnologías:</span> VMware vSphere, SAN iSCSI, Cisco, NetFlow Analyzer, Windows Server, SQL Server, CentOS, Ubuntu</p>
-    </article>
   </section>
 
   <!-- ============ FORMACIÓN ============ -->

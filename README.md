@@ -3,7 +3,7 @@
 Sitio web personal de Enaide Corrales Fernández, Ingeniero DevOps. Estático, sin framework, sin dependencias externas en tiempo de ejecución, publicado en GitHub Pages.
 
 - Producción: <https://enaide.github.io/>
-- Fuente de contenido: [`cv.md`](cv.md) (el sitio reproduce literalmente este fichero; el PDF es [`cv.pdf`](cv.pdf))
+- Fuente de contenido: [`cv.md`](cv.md), fuente de verdad del CV. El sitio presenta ese contenido con componentes visuales, [`llms.txt`](llms.txt) ofrece un resumen para agentes y [`cv.pdf`](cv.pdf) se genera desde el mismo Markdown.
 
 ---
 
@@ -76,11 +76,12 @@ Mínimos: 4,5:1 texto, 3:1 componentes interactivos. Solo tres colores con signi
 │       ├── monograma.svg           monograma con colores fijos (para uso externo)
 │       ├── og.svg · og.png         imagen Open Graph 1200 × 630
 │       ├── icons/*.svg             iconos originales a color (Devicon, MIT) + licencia
-├── cv.md                       copia literal del CV (fuente de verdad del contenido)
+├── cv.md                       fuente de verdad del contenido del CV
 ├── cv.pdf                      versión PDF del mismo CV
 ├── favicon.svg · favicon.png · apple-touch-icon.png · icon-512.png
 ├── site.webmanifest · robots.txt · sitemap.xml · llms.txt
 ├── .nojekyll                   GitHub Pages sirve los ficheros tal cual
+├── scripts/generate-cv.py      genera cv.pdf desde cv.md con Chrome/Chromium
 ├── scripts/stamp.sh            escribe la fecha en la barra de estado y en sitemap.xml
 └── README.md
 ```
@@ -89,12 +90,13 @@ Mínimos: 4,5:1 texto, 3:1 componentes interactivos. Solo tres colores con signi
 
 ## 4. Cómo editar el contenido
 
-1. Cambia primero `cv.md`: es la fuente de verdad y debe seguir siendo idéntico a lo que muestra el sitio.
-2. Replica el cambio en `index.html` en la sección correspondiente (`#perfil`, `#proyectos`, `#competencias`, `#experiencia`, `#formacion`, `#contacto`). Las tecnologías de cada proyecto son `<li>` dentro de `<ul class="chips">`.
-3. Si cambia el PDF, sustituye `cv.pdf`.
-4. **Diagrama:** edita `assets/img/diagrama-ancho.svg` o `diagrama-vertical.svg` y vuelve a pegar su contenido (sin el atributo `xmlns`) en el `<figure class="hero__figure">` de `index.html`.
-5. **Iconos:** añade el SVG original a color en `assets/img/icons/`, crea un `<symbol id="i-nombre" viewBox="…">` en el sprite al inicio de `<body>` con su contenido tal cual (los `id` internos deben ser únicos) y úsalo con `<svg class="icon"><use href="#i-nombre"/></svg>`. Si la marca lleva negro o un color muy oscuro, sustituye ese `fill="#xxx"` por `style="fill:var(--icon-reverse,#xxx)"` (y los blancos interiores por `var(--icon-paper,#fff)`) para que en el tema oscuro se vea la variante inversa. Solo iconos de tecnologías, desde librerías con licencia; nunca redibujados.
-6. Ejecuta `./scripts/stamp.sh` antes de hacer commit para actualizar la fecha.
+1. Cambia primero `cv.md`: es la fuente de verdad del contenido.
+2. Replica el cambio en `index.html` en la sección correspondiente (`#perfil`, `#experiencia`, `#proyectos-ia`, `#proyectos`, `#competencias`, `#formacion`, `#contacto`). Las tecnologías de cada proyecto son `<li>` dentro de `<ul class="chips">`.
+3. Actualiza el resumen de `llms.txt` si cambian el perfil, la experiencia reciente o los proyectos destacados.
+4. Regenera el PDF con `python3 scripts/generate-cv.py`. El script usa solo la biblioteca estándar de Python y necesita Google Chrome o Chromium instalado; no añade dependencias al sitio publicado.
+5. **Diagrama:** edita `assets/img/diagrama-ancho.svg` o `diagrama-vertical.svg` y vuelve a pegar su contenido (sin el atributo `xmlns`) en el `<figure class="hero__figure">` de `index.html`.
+6. **Iconos:** añade el SVG original a color en `assets/img/icons/`, crea un `<symbol id="i-nombre" viewBox="…">` en el sprite al inicio de `<body>` con su contenido tal cual (los `id` internos deben ser únicos) y úsalo con `<svg class="icon"><use href="#i-nombre"/></svg>`. Si la marca lleva negro o un color muy oscuro, sustituye ese `fill="#xxx"` por `style="fill:var(--icon-reverse,#xxx)"` (y los blancos interiores por `var(--icon-paper,#fff)`) para que en el tema oscuro se vea la variante inversa. Solo iconos de tecnologías, desde librerías con licencia; nunca redibujados.
+7. Ejecuta `./scripts/stamp.sh` antes de hacer commit para actualizar la fecha.
 
 ### Enlaces de documentación por proyecto
 

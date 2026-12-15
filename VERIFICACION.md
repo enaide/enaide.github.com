@@ -2,6 +2,8 @@
 
 Entorno: Chromium headless (Playwright) sobre `python3 -m http.server`, sin caché, sin red externa. Herramientas: `html-validate` 10.x, Lighthouse 13.x.
 
+> **Estado más reciente:** la verificación posterior a la actualización de contenido senior, IA aplicada y orden de secciones está en §11. Las cifras de las secciones anteriores se conservan como historial de sus respectivas sesiones.
+
 ## 1. HTML
 
 ```
@@ -108,3 +110,76 @@ Resuelto el 13/12/2026: existencia de `terraform-k8s-cluster`, `helm-api-config-
 - Revocar/rotar las claves viejas en las consolas de Anthropic, Voyage AI y Cohere (aunque ya no estén en disco).
 - Revisar secretos en claro en la infra n8n de `cloud resorts/` (n8n-stack, fwhisper, qdrant, ollama) y el `SUPABASE_KEY` de `api-supabase`.
 - Detalle menor en `docling-lab`: `EmbeddingService` carga `bert-base-uncased` como tokenizador en lugar del de `nomic-embed-text-v1.5`.
+
+---
+
+## 11. Sesión 15/12/2026 — actualización senior, IA aplicada y PDF reproducible
+
+Esta sección documenta el estado posterior a la revisión de Cognidatum, la ampliación de los proyectos de IA y la reorganización del sitio. Sustituye como referencia actual a los valores de navegación, contenido y PDF descritos en secciones anteriores.
+
+### 11.1 Contenido y estructura
+
+- Titular actualizado a **Ingeniero DevOps Senior · Terraform · Ansible · Kubernetes · AWS · IA aplicada**.
+- Trayectoria diferenciada sin atribuir 19 años a DevOps: TI desde 2007, administración de infraestructura desde 2009, AWS en puestos de desarrollo entre 2018 y 2023 y administración integral cloud en 2025–2026.
+- Cognidatum actualizado como proyecto personal, con 21 servicios acumulados correspondientes a 14 plataformas y componentes en 1 VPS de Contabo.
+- Los 7 repositorios públicos de IA están enlazados en `cv.md`, `index.html` y `llms.txt`; `api-gpu-whisper` tiene tarjeta propia en el sitio.
+- Getronics conserva los mismos hechos profesionales. Datacimex utiliza las fechas `02/2018 – 06/2018`; Salud y Desoft tienen artículos propios en el sitio.
+- Orden actual: **Perfil → Experiencia → IA aplicada → Proyectos técnicos → Competencias → Formación**.
+- Navegación actualizada en el mismo orden y botón principal dirigido a `#proyectos-ia`.
+- Eliminado `worksFor: Cognidatum` del JSON-LD para no presentar el proyecto personal como empleo actual.
+
+### 11.2 HTML, DOM y datos estructurados
+
+Comandos y comprobaciones ejecutados:
+
+```text
+$ npx --yes html-validate@10 index.html
+(exit code 0; sin errores ni avisos)
+```
+
+- 65 identificadores; 0 duplicados.
+- 51 enlaces internos, con 28 destinos únicos; 0 anclas internas sin destino.
+- JSON-LD `Person`: 1 bloque válido al analizarlo como JSON; 73 entradas en `knowsAbout`.
+- `<title>` actual: 65 caracteres.
+- `index.html`: 115 383 bytes tras los cambios de contenido.
+- `git diff --check`: sin errores.
+
+### 11.3 Lighthouse actual
+
+Ejecución con Lighthouse 13.8.0 sobre `python3 -m http.server` y Google Chrome headless. Informes guardados fuera del repositorio:
+
+- `/tmp/enaide-lh-mobile-optimized.json`
+- `/tmp/enaide-lh-desktop-optimized.json`
+
+| Preset | Performance | Accesibilidad | Buenas prácticas | SEO | FCP | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| Móvil | **99** | **100** | **100** | **100** | 1,6 s | 1,6 s | 0 | 0 ms |
+| Escritorio | **100** | **100** | **100** | **100** | 0,3 s | 0,3 s | 0 | 0 ms |
+
+El 100 móvil de la sesión anterior no se conserva como resultado actual. La optimización de la fotografía redujo su transferencia, pero no cambió las puntuaciones: se mantiene el 99 móvil medido, sin modificar fuentes, diagramas ni diseño.
+
+### 11.4 Comprobación visual
+
+- Captura de escritorio a 1440 × 1100 y captura móvil a 390 × 844 con Google Chrome headless.
+- Titular, perfil, navegación, diagrama y disposición inicial comprobados visualmente en ambas capturas.
+- La comprobación de la reorganización DOM se hizo sin duplicar secciones y conservando los identificadores existentes.
+
+### 11.5 PDF
+
+- Añadido `scripts/generate-cv.py`: biblioteca estándar de Python + Chrome/Chromium, sin dependencias Python externas.
+- Comando: `python3 scripts/generate-cv.py`.
+- Resultado inicial comprobado: **3 páginas A4**, con texto extraído idéntico al PDF revisado antes de incorporar el script.
+- Tras actualizar la métrica Lighthouse del proyecto, el PDF se regeneró de nuevo con el script: **3 páginas A4**, 90 663 bytes.
+- Revisión visual de las 3 páginas: una columna, sin encabezados huérfanos ni viñetas partidas entre páginas.
+
+### 11.6 Optimización de la fotografía
+
+- Original conservado: `assets/img/foto.png`, 1199 × 1312 píxeles y 629 558 bytes; sigue disponible como alternativa y para JSON-LD.
+- Nueva versión: `assets/img/foto.webp`, 512 × 560 píxeles y 14 290 bytes, servida mediante `<picture>`.
+- Reducción del recurso: aproximadamente 97,7 %, sin cambiar dimensiones de presentación, recorte ni estilos.
+- `html-validate` después del cambio: 0 errores y 0 avisos.
+- La referencia del proyecto en `cv.md` se actualizó al resultado actual: 99 en rendimiento móvil y 100 en rendimiento de escritorio, accesibilidad, buenas prácticas y SEO, con CLS 0.
+
+### 11.7 Pendientes
+
+- Validación externa de JSON-LD y Open Graph tras publicar, igual que en la sesión anterior.
