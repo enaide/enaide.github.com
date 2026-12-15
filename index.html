@@ -459,10 +459,10 @@
           <li>Conversión de PDF a Markdown e imágenes, síncrona y por lotes, con trabajos asíncronos en Celery sobre Redis como broker y backend; estado consultable por <code>job_id</code>.</li>
           <li>Dos colas por recurso (<code>cpu_tasks</code> / <code>gpu_tasks</code>): el worker de CPU arranca con CUDA oculta; el de GPU genera descripciones de imágenes con SmolVLM2-2.2B-Instruct y embeddings con nomic-embed-text-v1.5.</li>
           <li>Fragmentación por tokens con <em>HybridChunker</em> de Docling y un pipeline que encadena conversión y fragmentación; lock de Redis contra lotes concurrentes con respuesta <code>409 Conflict</code>.</li>
-          <li>Diseñado como backend documental de flujos de automatización con n8n, junto a la API de transcripción y la búsqueda híbrida.</li>
+          <li>Nació de un banco de pruebas de notebooks (<code>n8n-lab</code>) para evaluar conversión, fragmentación y descripción de imágenes con varios modelos de visión antes de fijar la arquitectura.</li>
         </ul>
         <ul class="chips" aria-label="Tecnologías">
-          <li>FastAPI</li><li>Celery</li><li>Redis</li><li>Docling</li><li>SmolVLM2</li><li>nomic-embed</li><li>PyTorch</li><li>n8n</li>
+          <li>FastAPI</li><li>Celery</li><li>Redis</li><li>Docling</li><li>SmolVLM2</li><li>nomic-embed</li><li>PyTorch</li>
         </ul>
         <details class="docs">
           <summary>Documentación del proyecto</summary>
@@ -602,7 +602,7 @@
       </div>
       <div class="skill">
         <dt>Procesamiento asíncrono y búsqueda</dt>
-        <dd>n8n (orquestación de flujos en modo cola), Celery (colas por recurso, task routing), Redis (broker, backend, locks distribuidos), búsqueda híbrida con Reciprocal Rank Fusion sobre RPC de Supabase, FastAPI (factory, lifespan, middleware), Pydantic</dd>
+        <dd>Celery (colas por recurso, task routing), Redis (broker, backend, locks distribuidos), búsqueda híbrida con Reciprocal Rank Fusion sobre RPC de Supabase, FastAPI (factory, lifespan, middleware), Pydantic</dd>
       </div>
       <div class="skill">
         <dt><span class="skill__icons" aria-hidden="true"><svg class="icon"><use href="#i-git"/></svg><svg class="icon"><use href="#i-github"/></svg></span>CI/CD y herramientas</dt>
@@ -718,7 +718,7 @@
       <li><a href="cv.md">cv.md</a></li>
       <li><a href="cv.pdf">cv.pdf</a></li>
     </ul>
-    <p class="status mono">site: static · host: GitHub Pages · updated: <time datetime="2026-12-14">2026-12-14</time> · src: <a href="cv.md">cv.md</a> · pdf: <a href="cv.pdf">cv.pdf</a></p>
+    <p class="status mono">site: static · host: GitHub Pages · updated: <time datetime="2026-12-15">2026-12-15</time> · src: <a href="cv.md">cv.md</a> · pdf: <a href="cv.pdf">cv.pdf</a></p>
     <p class="colophon">Enaide Corrales Fernández · A Coruña, Galicia (España)</p>
   </div>
 </footer>

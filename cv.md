@@ -106,7 +106,7 @@ Laboratorios propios de 2025 con modelos ejecutados en local siempre que fue pos
 
 ### Pipeline documental asíncrono con FastAPI, Celery y Docling — docling-lab · 07/2025 – 09/2025
 
-Construí un servicio de procesamiento documental que convierte PDF a Markdown e imágenes de forma síncrona y por lotes, y encola trabajos asíncronos en Celery con Redis como broker y backend, separando workers de CPU y de GPU por cola (cpu_tasks y gpu_tasks) y desactivando la visibilidad de CUDA en el worker de CPU. Añadí captioning de imágenes con SmolVLM2-2.2B-Instruct en GPU, fragmentación del Markdown por tokens con HybridChunker de Docling, generación de embeddings con nomic-embed-text-v1.5 y un trabajo que encadena conversión y fragmentación. Implementé un lock de Redis para impedir lotes concurrentes, con respuesta 409 Conflict y estado consultable por job_id. Diseñé el servicio como backend documental de flujos de automatización con n8n, que orquestaba la transcripción de audio y la búsqueda híbrida junto a este pipeline.
+Construí un servicio de procesamiento documental que convierte PDF a Markdown e imágenes de forma síncrona y por lotes, y encola trabajos asíncronos en Celery con Redis como broker y backend, separando workers de CPU y de GPU por cola (cpu_tasks y gpu_tasks) y desactivando la visibilidad de CUDA en el worker de CPU. Añadí captioning de imágenes con SmolVLM2-2.2B-Instruct en GPU, fragmentación del Markdown por tokens con HybridChunker de Docling, generación de embeddings con nomic-embed-text-v1.5 y un trabajo que encadena conversión y fragmentación. Implementé un lock de Redis para impedir lotes concurrentes, con respuesta 409 Conflict y estado consultable por job_id. El servicio nació de un banco de pruebas de notebooks (n8n-lab) donde evalué conversión simple, por lotes y personalizada, fragmentación y descripción de imágenes con varios modelos de visión antes de fijar la arquitectura.
 
 ### Recuperación aumentada sobre un corpus de código — rag-contextual-retrieval · 06/2025 – 07/2025
 
@@ -132,7 +132,7 @@ Desarrollé una API de búsqueda híbrida sobre Supabase: FastAPI con factory de
 - Redes, proxies y TLS: Traefik, Nginx, Apache httpd, PHP-FPM, terminación TLS automática, proxies inversos, balanceo; routers Cisco, NetFlow
 - Bases de datos: PostgreSQL, MariaDB/MySQL, Redis, MongoDB, SQL Server, Oracle (administración, certificación de 40 horas)
 - IA aplicada y documentos: Docling (conversión PDF a Markdown, HybridChunker, exportación de tablas y figuras), LlamaIndex (DoclingReader, VectorStoreIndex), modelos de visión autoalojados (SmolVLM2-2.2B, gemma3, granite-vision), Ollama, embeddings (nomic-embed-text-v1.5, voyage-2), faster-whisper (ASR)
-- Procesamiento asíncrono y búsqueda: n8n (orquestación de flujos en modo cola), Celery (colas por recurso, task routing), Redis (broker, backend, locks distribuidos), búsqueda híbrida con Reciprocal Rank Fusion sobre RPC de Supabase, FastAPI (factory, lifespan, middleware), Pydantic
+- Procesamiento asíncrono y búsqueda: Celery (colas por recurso, task routing), Redis (broker, backend, locks distribuidos), búsqueda híbrida con Reciprocal Rank Fusion sobre RPC de Supabase, FastAPI (factory, lifespan, middleware), Pydantic
 - CI/CD y herramientas: Git, GitHub, Bitbucket, Jenkins, Jira, VS Code
 - Base de desarrollo (2007–2026): Java 17/Spring Boot 3, Node.js 24/Express, Python (Django, FastAPI), Go, C#/.NET, Angular, React, TypeScript, PHP/Laravel, GraphQL
 
