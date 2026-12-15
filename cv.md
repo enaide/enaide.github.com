@@ -104,9 +104,9 @@ Construí el sitio que publica este CV en HTML, CSS y JavaScript vanilla, sin fr
 
 Laboratorios propios de 2025 con modelos ejecutados en local siempre que fue posible: conversión y análisis de documentos, búsqueda híbrida, recuperación aumentada y transcripción de audio. Documentados en github.com/enaide.
 
-### Pipeline documental asíncrono con FastAPI, Celery y Docling — docling-lab · 07/2025 – 09/2025
+### Ingesta documental para RAG con FastAPI, Celery y Docling — docling-lab · 07/2025 – 09/2025
 
-Construí un servicio de procesamiento documental que convierte PDF a Markdown e imágenes de forma síncrona y por lotes, y encola trabajos asíncronos en Celery con Redis como broker y backend, separando workers de CPU y de GPU por cola (cpu_tasks y gpu_tasks) y desactivando la visibilidad de CUDA en el worker de CPU. Añadí captioning de imágenes con SmolVLM2-2.2B-Instruct en GPU, fragmentación del Markdown por tokens con HybridChunker de Docling, generación de embeddings con nomic-embed-text-v1.5 y un trabajo que encadena conversión y fragmentación. Implementé un lock de Redis para impedir lotes concurrentes, con respuesta 409 Conflict y estado consultable por job_id. El servicio nació de un banco de pruebas de notebooks (n8n-lab) donde evalué conversión simple, por lotes y personalizada, fragmentación y descripción de imágenes con varios modelos de visión antes de fijar la arquitectura.
+Construí el pipeline de ingesta documental de un sistema RAG: convierte PDF a Markdown e imágenes de forma síncrona y por lotes, y encola trabajos asíncronos en Celery con Redis como broker y backend, separando workers de CPU y de GPU por cola (cpu_tasks y gpu_tasks). Añadí captioning de imágenes con SmolVLM2-2.2B-Instruct en GPU, fragmentación por tokens con HybridChunker de Docling y generación de embeddings con nomic-embed-text-v1.5 usando el prefijo `search_document`, dejando los fragmentos listos para indexar en una base de datos vectorial. Implementé un lock de Redis contra lotes concurrentes (409 Conflict) y un trabajo que encadena conversión y fragmentación.
 
 ### Recuperación aumentada sobre un corpus de código — rag-contextual-retrieval · 06/2025 – 07/2025
 

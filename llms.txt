@@ -11,7 +11,7 @@
 
 Laboratorios propios con modelos ejecutados en local siempre que fue posible, documentados en GitHub:
 
-- [docling-lab](https://github.com/enaide/docling-lab): pipeline documental asíncrono con FastAPI, Celery y Redis, workers por recurso y captioning con SmolVLM2
+- [docling-lab](https://github.com/enaide/docling-lab): ingesta documental para RAG con FastAPI, Celery y Redis, workers por recurso, segmentación y embeddings
 - [rag-contextual-retrieval](https://github.com/enaide/rag-contextual-retrieval): recuperación aumentada sobre un corpus de 90 documentos y 737 fragmentos de código
 - [docling-ocr](https://github.com/enaide/docling-ocr): evaluación de Docling como parser de documentos y encadenado con LlamaIndex
 - [api-supabase](https://github.com/enaide/api-supabase): búsqueda híbrida con Reciprocal Rank Fusion sobre Supabase

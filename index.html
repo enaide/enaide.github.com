@@ -454,12 +454,12 @@
           </span>
         </header>
         <p class="card__eyebrow mono">FastAPI · Celery · Redis</p>
-        <h3 id="ia1-title" class="card__title">Pipeline documental asíncrono con FastAPI, Celery y Docling</h3>
+        <h3 id="ia1-title" class="card__title">Ingesta documental para RAG con FastAPI, Celery y Docling</h3>
         <ul class="card__list">
           <li>Conversión de PDF a Markdown e imágenes, síncrona y por lotes, con trabajos asíncronos en Celery sobre Redis como broker y backend; estado consultable por <code>job_id</code>.</li>
           <li>Dos colas por recurso (<code>cpu_tasks</code> / <code>gpu_tasks</code>): el worker de CPU arranca con CUDA oculta; el de GPU genera descripciones de imágenes con SmolVLM2-2.2B-Instruct y embeddings con nomic-embed-text-v1.5.</li>
           <li>Fragmentación por tokens con <em>HybridChunker</em> de Docling y un pipeline que encadena conversión y fragmentación; lock de Redis contra lotes concurrentes con respuesta <code>409 Conflict</code>.</li>
-          <li>Nació de un banco de pruebas de notebooks (<code>n8n-lab</code>) para evaluar conversión, fragmentación y descripción de imágenes con varios modelos de visión antes de fijar la arquitectura.</li>
+          <li>Ingesta para RAG: los embeddings usan el prefijo <code>search_document</code> y quedan listos para indexarse en una base de datos vectorial y recuperarse por similitud.</li>
         </ul>
         <ul class="chips" aria-label="Tecnologías">
           <li>FastAPI</li><li>Celery</li><li>Redis</li><li>Docling</li><li>SmolVLM2</li><li>nomic-embed</li><li>PyTorch</li>
