@@ -1,0 +1,22 @@
+# Valida index.html con html-validate sin instalar Node.js en el sistema.
+# La regla que explica cuándo y cómo usarlo está en validacion.md.
+#
+# Uso, desde la raíz del repositorio:
+#   podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+#
+# Aprobado: html-validate no muestra ningún error y el comando termina con código 0.
+name: cv-validacion
+services:
+  html-validate:
+    image: docker.io/library/node:22-alpine
+    working_dir: /src
+    volumes:
+      # Raíz del repositorio, en solo lectura. Sin «z»/«Z»: reetiquetarían
+      # con SELinux todos los ficheros del repositorio en el equipo.
+      - ../..:/src:ro
+    security_opt:
+      # Sin reetiquetar, SELinux bloquearía la lectura; así se permite
+      # sin tocar los ficheros. En podman rootless, el root del contenedor
+      # es tu propio usuario en el equipo, no root.
+      - label=disable
+    command: ["npx", "--yes", "html-validate@10.17.1", "index.html"]
