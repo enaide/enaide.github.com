@@ -285,3 +285,36 @@ index.html, con --max-warnings=0      → exit=0
 - `validacion.md` aclara que solo html-validate está fijado; la imagen y las dependencias de npx no.
 - `.gitignore` añade `.claude/settings.local.json*` y `__pycache__/`; `git.md` exige añadir los ficheros por su ruta.
 - Entradas con `container_file_t`: 0 antes y después de cada ejecución.
+
+---
+
+## 14. Sesión 16/12/2026 — nombre del repositorio, campos del JSON-LD y ubicación
+
+### 14.1 Nombre del repositorio
+
+README §5 decía `enaide/enaide.github.io`. La API de GitHub devuelve `enaide/enaide.github.com` para el remoto y 404 para `enaide/enaide.github.io`. Pages sirve desde `main` / `/` en `https://enaide.github.io/`. Se corrige README §5 a `enaide/enaide.github.com`; las demás menciones a `enaide.github.io` son el dominio y no cambian.
+
+### 14.2 Copias de `cv.md` en `.claude/rules/contenido.md`
+
+- Confirmado por el usuario: el hero `#top`, el `<title>` y el JSON-LD siguen a `cv.md` (fila 1 y 2 de la tabla). Las 73 entradas de `knowsAbout` aparecen en `cv.md` (comprobación por subcadena) y `alumniOf` coincide con la Formación.
+- La fila 2 añade `address`, `sameAs` y `knowsLanguage`, que también repiten datos de `cv.md` (líneas 5, 7 y la de idiomas).
+- La 2.ª frase de la `description` del JSON-LD («Proyectos públicos de Terraform…», desde `7f9b1ee`) no está literal en `cv.md`, pero resume su contenido; se mantiene.
+
+### 14.3 Ubicación y permiso de trabajo
+
+La v2.2 (`8100d0f`) cambió la cabecera de `cv.md` de «A Coruña, Galicia (España)» a «A Coruña, España · Residencia y permiso de trabajo vigentes», sin tocar las copias. Decisión del usuario: el permiso de trabajo no se muestra en la página. `cv.md` pasa a «A Coruña, Galicia (España) · Residencia y permiso de trabajo vigentes»; el hero, el pie de `index.html` y `llms.txt` siguen con «A Coruña, Galicia (España)». La excepción queda en `contenido.md` § Excepciones deliberadas. `cv.md` y `cv.pdf` se publican en el mismo dominio (enlazados desde `index.html` y en `sitemap.xml`), así que el dato sigue siendo público por esa vía.
+
+### 14.4 Proceso antes del commit
+
+```text
+$ python3 scripts/generate-cv.py
+3 páginas · 594.96 x 841.92 pts (A4) · 90676 bytes
+$ ./scripts/stamp.sh
+updated: 2026-12-16        (sin cambios: la fecha ya era 2026-12-16)
+$ podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+exit=0
+```
+
+- `pdftotext` de la página 1 muestra «A Coruña, Galicia (España) · Residencia y permiso de trabajo vigentes».
+- html-validate 10.17.1: 0 errores y 0 avisos; `index.html` 115483 bytes, sin cambios en esta sesión. Solo hay ruido de compose y npm («npm warn deprecated glob@13.0.7», aviso de nueva versión de npm).
+- `podman compose down` elimina la red. Entradas con `container_file_t`: 0.

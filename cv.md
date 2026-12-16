@@ -2,7 +2,7 @@
 
 Ingeniero DevOps Senior · Terraform · Ansible · Kubernetes · AWS · IA aplicada
 
-A Coruña, España · Residencia y permiso de trabajo vigentes
+A Coruña, Galicia (España) · Residencia y permiso de trabajo vigentes
 
 ecfcode@gmail.com · +34 644 753 633 · enaide.github.io · linkedin.com/in/enaide · github.com/enaide · docker.io/ecfcode
 

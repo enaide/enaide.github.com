@@ -5,7 +5,7 @@
 | # | Dónde | Qué hay que revisar |
 | --- | --- | --- |
 | 1 | `index.html`, cuerpo | El hero `#top` (cargo, línea de resumen con el nº de repositorios, contacto); `#perfil`, `#experiencia`, `#proyectos-ia`, `#proyectos`, `#competencias`, `#formacion`; el `<footer id="contacto">`. Las tecnologías de cada proyecto son `<li>` de `<ul class="chips">` |
-| 2 | `index.html`, `<head>` | `<title>`, `meta description`, `og:*`/`twitter:*` y el JSON-LD `Person` (`jobTitle`, `description`, `email`, `telephone`, `knowsAbout`, `alumniOf`) |
+| 2 | `index.html`, `<head>` | `<title>`, `meta description`, `og:*`/`twitter:*` y el JSON-LD `Person` (`jobTitle`, `description`, `email`, `telephone`, `address`, `sameAs`, `knowsLanguage`, `knowsAbout`, `alumniOf`) |
 | 3 | `llms.txt` | Perfil, experiencia reciente y proyectos destacados |
 | 4 | `cv.pdf` | Regenéralo con `python3 scripts/generate-cv.py` |
 
@@ -35,3 +35,7 @@ Cada línea no vacía es un párrafo. La cursiva, las listas numeradas, las cita
 
 - **Iconos:** *sprite* de `<symbol id="i-…">` al inicio de `<body>`, copiados literalmente de los SVG *original* de Devicon en `assets/img/icons/`, con `id` internos únicos. Los rellenos negros u oscuros de marca pasan a `style="fill:var(--icon-reverse,#xxx)"` y los blancos interiores a `var(--icon-paper,#fff)`, para que el tema oscuro muestre la variante inversa oficial. Solo iconos de tecnologías con licencia; nunca redibujados.
 - **Enlaces de «Documentación del proyecto»:** anclas reales del README de cada repositorio (*slug* de GitHub: minúsculas, se conservan los acentos, espacios → guiones). Si la sección no existe, elimina el enlace; no inventes anclas.
+
+## Excepciones deliberadas
+
+- **Permiso de trabajo:** `cv.md` (y por tanto `cv.pdf`) dice «A Coruña, Galicia (España) · Residencia y permiso de trabajo vigentes». El hero, el pie de `index.html` y `llms.txt` solo dicen «A Coruña, Galicia (España)»: el permiso de trabajo no se muestra en la página por decisión del usuario. No lo añadas al sincronizar.
