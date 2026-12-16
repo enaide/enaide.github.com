@@ -12,8 +12,10 @@ La validación de `index.html` con html-validate (en Podman, sin Node.js) se des
 
 1. Si cambió `cv.md`, regenera `cv.pdf`.
 2. `./scripts/stamp.sh`.
-3. Valida `index.html` según `validacion.md`: sin salida y con código 0.
+3. Valida `index.html` según `validacion.md`.
 4. Anota la verificación en `VERIFICACION.md` (secciones numeradas y fechadas).
+
+Si el commit solo cambia documentación interna (`README.md`, `VERIFICACION.md`, `.gitignore`, `.claude/`) o comentarios de `scripts/`, omite los pasos 2 y 3: la fecha del pie y de `sitemap.xml` anuncia cambios del sitio.
 
 ## Lo que conviene saber de cada uno
 
@@ -24,7 +26,7 @@ La validación de `index.html` con html-validate (en Podman, sin Node.js) se des
   - Busca `google-chrome`, `google-chrome-stable`, `chromium` y `chromium-browser`, por ese orden.
   - Si está `pdfinfo`, muestra también el nº de páginas.
   - Sustituye `cv.pdf` de forma atómica y solo si Chrome produjo un PDF válido.
-  - Para importarlo en pruebas, usa `python3 -B`, que no crea `scripts/__pycache__/` (no está en `.gitignore`).
+  - Para importarlo en pruebas, usa `python3 -B`, que no crea `scripts/__pycache__/`.
 
 ## Sin tests ni CI
 

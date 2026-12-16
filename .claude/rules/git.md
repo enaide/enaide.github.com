@@ -9,7 +9,7 @@
 ## Antes de hacer commit
 
 - Sigue el orden de `comandos.md`: PDF si cambió `cv.md`, `stamp.sh`, validación de `index.html` (`validacion.md`) y `VERIFICACION.md`.
-- Revisa `git status`. README §5 usa `git add -A`, que mete todo lo que no ignora `.gitignore` (hoy solo ignora `.idea`); comprueba que no entra nada temporal, como `scripts/__pycache__/`.
+- Revisa `git status` y añade los ficheros por su ruta (`git add RUTA…`), no con `git add -A`: entraría cualquier fichero temporal que `.gitignore` no cubra.
 
 ## Publicar
 

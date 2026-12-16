@@ -108,7 +108,7 @@ Los enlaces del panel "Documentación del proyecto" apuntan a anclas del README 
 
 1. Repositorio `enaide/enaide.github.io`, rama `main`, estos ficheros en la raíz.
 2. Settings → Pages → *Build and deployment* → Source: **Deploy from a branch** → `main` / `/ (root)`.
-3. Tras cada cambio: `./scripts/stamp.sh && git add -A && git commit -m "…" && git push`.
+3. Tras cada cambio, sigue el orden de `.claude/rules/comandos.md` (PDF, `stamp.sh`, validación y `VERIFICACION.md`); después, `git commit` y `git push`.
 4. Comprobar `https://enaide.github.io/`, `/cv.md`, `/cv.pdf`, `/sitemap.xml`.
 
 Pruebas locales: `python3 -m http.server 8000` y abrir `http://localhost:8000/`.

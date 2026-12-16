@@ -243,7 +243,7 @@ Se contrastó cada afirmación con los ficheros y se corrigió o completó:
 
 ### 13.2 Diagrama
 
-El `<desc>` de `diagrama-ancho.svg` y `diagrama-vertical.svg` decía «El apply no termina hasta validar…», mientras que la copia inline de `index.html` decía «El apply solo se completa tras validar…». Se copió el texto del inline a las dos fuentes. El `diff` documentado en CLAUDE.md (fuente sin `xmlns` frente al bloque inline) sale vacío en las dos variantes.
+El `<desc>` de `diagrama-ancho.svg` y `diagrama-vertical.svg` decía «El apply no termina hasta validar…», mientras que la copia inline de `index.html` decía «El apply solo se completa tras validar…». Se copió el texto del inline a las dos fuentes. El `diff` documentado en CLAUDE.md (hoy en `.claude/rules/contenido.md`; fuente sin `xmlns` frente al bloque inline) sale vacío en las dos variantes.
 
 ### 13.3 Validación de `index.html` en Podman
 
@@ -268,3 +268,20 @@ exit=0
 ### 13.5 Cabecera de `styles.css`
 
 Se corrigió solo el comentario de cabecera: «5 hero y diagrama · 7 pie · 8 movimiento · 9 print». Se mantiene la numeración de los títulos (sin sección 6). No cambia ninguna regla CSS.
+
+### 13.6 Revisión del proceso de commit y de la validación
+
+- README §5 y el comentario de `stamp.sh` ya no proponen `stamp.sh && git add -A && git commit && git push`; remiten al orden de `.claude/rules/comandos.md`.
+- `comandos.md`: los commits que solo cambian documentación interna (`README.md`, `VERIFICACION.md`, `.gitignore`, `.claude/`) o comentarios de `scripts/` omiten `stamp.sh` y la validación.
+- Criterio de validación: código de salida 0, con `--max-warnings=0` en el YAML. Pruebas en el contenedor (html-validate 10.17.1, Node v22.24.0):
+
+```text
+solo un aviso, sin --max-warnings     → exit=0
+solo un aviso, con --max-warnings=0   → exit=1 («found too many warnings (maximum: 0)»)
+index.html, con --max-warnings=0      → exit=0
+```
+
+- Requisitos documentados en `validacion.md`: Podman rootless, proveedor de compose (`/usr/local/bin/docker-compose`), `podman.socket` y red. Incidente: la primera prueba falló con «failed to connect to the docker API at unix:///run/user/1000/podman/podman.sock»; la unidad estaba activa, pero faltaba el fichero del socket (causa desconocida). Se resolvió con `systemctl --user restart podman.socket`.
+- `validacion.md` aclara que solo html-validate está fijado; la imagen y las dependencias de npx no.
+- `.gitignore` añade `.claude/settings.local.json*` y `__pycache__/`; `git.md` exige añadir los ficheros por su ruta.
+- Entradas con `container_file_t`: 0 antes y después de cada ejecución.

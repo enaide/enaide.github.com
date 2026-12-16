@@ -4,7 +4,8 @@
 # Uso, desde la raíz del repositorio:
 #   podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
 #
-# Aprobado: html-validate no muestra ningún error y el comando termina con código 0.
+# Aprobado: el comando termina con código 0. Con --max-warnings=0, un aviso
+# también da código 1.
 name: cv-validacion
 services:
   html-validate:
@@ -19,4 +20,4 @@ services:
       # sin tocar los ficheros. En podman rootless, el root del contenedor
       # es tu propio usuario en el equipo, no root.
       - label=disable
-    command: ["npx", "--yes", "html-validate@10.17.1", "index.html"]
+    command: ["npx", "--yes", "html-validate@10.17.1", "--max-warnings=0", "index.html"]
