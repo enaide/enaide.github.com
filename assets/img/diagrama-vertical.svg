@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram diagram--tall" viewBox="0 0 360 560" role="img" aria-labelledby="dgt-title dgt-desc">
   <title id="dgt-title">Diagrama del clúster Kubernetes desplegado con Terraform en AWS (terraform-k8s-cluster)</title>
-  <desc id="dgt-desc">terraform apply crea una VPC con subred, IGW, Security Groups por rol e IAM acotado; dentro, un control-plane y dos workers en EC2 Spot sobre Amazon Linux 2023. Los scripts de bootstrap por fases viven en S3. El control-plane publica el join command como SecureString en SSM Parameter Store y los workers lo consumen con timeout, comprobando /healthz. El apply no termina hasta validar SSM, SSH y nodos Ready. CNI Calico vía Tigera operator.</desc>
+  <desc id="dgt-desc">terraform apply crea una VPC con subred, IGW, Security Groups por rol e IAM acotado; dentro, un control-plane y dos workers en EC2 Spot sobre Amazon Linux 2023. Los scripts de bootstrap por fases viven en S3. El control-plane publica el join command como SecureString en SSM Parameter Store y los workers lo consumen con timeout, comprobando /healthz. El apply solo se completa tras validar SSM, SSH y nodos Ready. CNI Calico vía Tigera operator.</desc>
   <defs>
     <marker id="dgt-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" class="dg-ah"/></marker>
   </defs>
