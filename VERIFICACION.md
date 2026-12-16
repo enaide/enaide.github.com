@@ -2,7 +2,7 @@
 
 Entorno: Chromium headless (Playwright) sobre `python3 -m http.server`, sin caché, sin red externa. Herramientas: `html-validate` 10.x, Lighthouse 13.x.
 
-> **Estado más reciente:** la verificación posterior a la actualización de contenido senior, IA aplicada y orden de secciones está en §11. Las cifras de las secciones anteriores se conservan como historial de sus respectivas sesiones.
+> **Estado más reciente:** la verificación local está en §11 y la comprobación pública posterior al despliegue en §12. Las cifras de las secciones anteriores se conservan como historial de sus respectivas sesiones.
 
 ## 1. HTML
 
@@ -182,4 +182,45 @@ El 100 móvil de la sesión anterior no se conserva como resultado actual. La op
 
 ### 11.7 Pendientes
 
-- Validación externa de JSON-LD y Open Graph tras publicar, igual que en la sesión anterior.
+- Validación externa de JSON-LD y Open Graph tras publicar, igual que en la sesión anterior. Resultado posterior en §12.
+
+---
+
+## 12. Sesión 15/12/2026 — verificación pública del despliegue
+
+Commit publicado: `7f9b1ee` (`Actualiza perfil senior, proyectos de IA y generación del CV`). Push normal a `origin/main`, sin fuerza.
+
+### 12.1 Igualdad con los archivos locales
+
+GitHub Pages sirvió el contenido actualizado en el primer intento de comprobación:
+
+- `index.html` público: idéntico byte a byte al archivo local.
+- `cv.md` público: idéntico byte a byte al archivo local.
+- `cv.pdf` público: idéntico byte a byte al archivo local; 3 páginas A4 y 90 663 bytes.
+- `llms.txt` público: idéntico byte a byte al archivo local.
+- `assets/img/foto.webp`: HTTP 200, `Content-Type: image/webp`, 14 290 bytes.
+- `assets/img/og.png`: HTTP 200, `Content-Type: image/png`, 58 726 bytes.
+
+### 12.2 HTML, enlaces y datos estructurados públicos
+
+- `html-validate` sobre el HTML descargado de producción: 0 errores y 0 avisos.
+- 0 identificadores duplicados y 0 anclas internas sin destino.
+- Orden público comprobado: Perfil → Experiencia → IA aplicada → Proyectos técnicos → Competencias → Formación.
+- JSON-LD público: válido al analizarlo como JSON.
+- Los 7 repositorios de IA respondieron HTTP 200: `docling-lab`, `rag-contextual-retrieval`, `api-supabase`, `api-gpu-whisper`, `docling-ocr`, `docling-translate` y `docling-vlm-pipe`.
+
+### 12.3 Validadores externos
+
+Petición POST a `https://validator.schema.org/validate` con `url=https://enaide.github.io/`:
+
+```text
+URL: https://enaide.github.io/
+Errores: 0
+Avisos: 0
+```
+
+Open Graph: etiquetas `og:description` y `og:image` presentes en el HTML público y la imagen asociada accesible con HTTP 200. No se afirma una validación mediante una herramienta externa de redes sociales; la comprobación realizada es de etiquetas y disponibilidad pública del recurso.
+
+### 12.4 Estado final
+
+No quedan diferencias conocidas entre el commit local, `origin/main` y los archivos servidos por GitHub Pages. Las validaciones funcional, de accesibilidad HTML, de contenido, de PDF y de Schema.org finalizaron sin errores.
