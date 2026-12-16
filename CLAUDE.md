@@ -41,5 +41,4 @@ Otras duplicaciones manuales:
 
 ## Git
 
-- `preview-v1.html` y `progress.md` (sin seguimiento) son de un rediseño visual **rechazado**: no los incluyas en commits ni los publiques. Añade los archivos de forma explícita, nunca con `git add -A`.
 - Mensajes de commit en español, empezando por un verbo en presente (p. ej. «elimina aria-label de…», «Actualiza perfil…»).
