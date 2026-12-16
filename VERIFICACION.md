@@ -224,3 +224,47 @@ Open Graph: etiquetas `og:description` y `og:image` presentes en el HTML públic
 ### 12.4 Estado final
 
 No quedan diferencias conocidas entre el commit local, `origin/main` y los archivos servidos por GitHub Pages. Las validaciones funcional, de accesibilidad HTML, de contenido, de PDF y de Schema.org finalizaron sin errores.
+
+---
+
+## 13. Sesión 16/12/2026 — CLAUDE.md y sincronización del diagrama
+
+### 13.1 CLAUDE.md (hoy `.claude/CLAUDE.md` y `.claude/rules/`, ver §13.4)
+
+Se contrastó cada afirmación con los ficheros y se corrigió o completó:
+
+- La foto (`<picture>`) está en `.hero__text`, no en `<figure class="hero__figure">`.
+- Se documenta el script inline del `<head>` (clase `no-js` → `js` y tema guardado), del que depende el CSS.
+- La lista de copias sincronizadas incluye el hero `#top`, `<title>` y los campos del JSON-LD; el nº de repositorios aparece en cifra y en letra («Siete» en `llms.txt`).
+- Se concreta el subconjunto de Markdown que admite `generate-cv.py`, y que tras una lista hace falta una línea en blanco.
+- `styles.css` no tiene sección 6; `@media print` tiene paleta propia; `data-theme="dark"` manda sobre `prefers-color-scheme`.
+- `stamp.sh` sustituye, en cada línea de `index.html`, el primer `<time>` con fecha completa (no solo el del pie).
+- Regla de commits: mayúscula inicial, presente de indicativo, unos 50 caracteres (máximo 72).
+
+### 13.2 Diagrama
+
+El `<desc>` de `diagrama-ancho.svg` y `diagrama-vertical.svg` decía «El apply no termina hasta validar…», mientras que la copia inline de `index.html` decía «El apply solo se completa tras validar…». Se copió el texto del inline a las dos fuentes. El `diff` documentado en CLAUDE.md (fuente sin `xmlns` frente al bloque inline) sale vacío en las dos variantes.
+
+### 13.3 Validación de `index.html` en Podman
+
+Node.js no está instalado y no se instala. html-validate se ejecuta en un contenedor de Podman rootless (uid 1000, SELinux en Enforcing), definido en `.claude/rules/validacion.compose.yaml` y descrito en `.claude/rules/validacion.md`. `comandos.md`, `git.md` y `.claude/CLAUDE.md` remiten a esa regla.
+
+```text
+$ podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+exit=0
+```
+
+- Versión: `html-validate@10.17.1` (fijada en el YAML), imagen `node:22-alpine` (Alpine 3.25.1).
+- Resultado: 0 errores y 0 avisos (sin salida, código 0).
+- El repositorio se monta en solo lectura: el contenedor lee `index.html` (115483 bytes, igual que en el equipo) y `touch` devuelve «Read-only file system».
+- Control negativo: un HTML roto creado en el `/tmp` del contenedor da 4 errores y código 1, así que el código de salida llega bien a través de compose.
+- `podman compose down` elimina la red; no queda ningún contenedor.
+- Incidente: una primera prueba con el volumen en `:ro,Z` reetiquetó con SELinux las 462 entradas del repositorio (incluido `.git`) a `container_file_t`. Se restauró con `restorecon -R -F .`: quedan 0 entradas con `container_file_t` y `restorecon -n` no encuentra cambios pendientes. El YAML usa ahora `label=disable` sin `z`/`Z`.
+
+### 13.4 Reglas de Claude Code divididas en `.claude/rules/`
+
+`CLAUDE.md` pasó a `.claude/CLAUDE.md`, que ahora solo contiene «Qué es» y un índice. Las reglas se reparten en `.claude/rules/`: `comandos.md`, `contenido.md`, `frontend.md`, `estilo-codigo.md` (nuevo, deducido del código actual) y `git.md`. Incoherencia detectada: la cabecera de `assets/css/styles.css` anunciaba «5 diagrama · 6 secciones», pero en el fichero la sección 5 es «HERO Y DIAGRAMA» y la 6 no ha existido nunca (así desde `2cd41d9`).
+
+### 13.5 Cabecera de `styles.css`
+
+Se corrigió solo el comentario de cabecera: «5 hero y diagrama · 7 pie · 8 movimiento · 9 print». Se mantiene la numeración de los títulos (sin sección 6). No cambia ninguna regla CSS.
