@@ -318,3 +318,61 @@ exit=0
 - `pdftotext` de la página 1 muestra «A Coruña, Galicia (España) · Residencia y permiso de trabajo vigentes».
 - html-validate 10.17.1: 0 errores y 0 avisos; `index.html` 115483 bytes, sin cambios en esta sesión. Solo hay ruido de compose y npm («npm warn deprecated glob@13.0.7», aviso de nueva versión de npm).
 - `podman compose down` elimina la red. Entradas con `container_file_t`: 0.
+
+---
+
+## 15. Sesión 17/12/2026 — red del contenedor de validación
+
+### 15.1 Incidente: compose no crea su red
+
+Conectado a otra wifi (el 16/12 se usó *tethering* USB del móvil), la validación falló antes de arrancar el contenedor:
+
+```text
+$ podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+failed to create network cv-validacion_default: … netavark (exit code 1): could not find free subnet from subnet pools
+exit=1
+```
+
+- Causa: la wifi asigna `10.220.148.130/8` en `wlp4s0` (ruta `10.0.0.0/8`, pasarela `10.128.128.128`). Compose crea siempre una red puente `<proyecto>_default`, y netavark reserva para ella una `/24` del pool `10.89.0.0/16`–`10.255.0.0/16`, descartando las que se solapan con redes del equipo; con una `/8` no queda ninguna. `podman network create` sin subred falla igual; con `--subnet 192.168.250.0/24`, funciona.
+- No es un fallo de `index.html`: no se dio por aprobado hasta validar con la corrección.
+
+### 15.2 Corrección: `network_mode: pasta`
+
+- `validacion.compose.yaml` añade `network_mode: pasta`: el contenedor tiene su propio espacio de nombres de red y sale por pasta, sin puente ni subred. Funciona con cualquier red del equipo y compose ya no crea redes, así que sobra `down`.
+- Alternativas probadas o descartadas: `network_mode: host` también funciona con compose, pero el contenedor compartiría la red del equipo (incluido `127.0.0.1`); fijar una subred en el YAML o `default_subnet_pools` en `containers.conf` solo traslada el riesgo de choque a otro rango.
+- `validacion.md`: nuevo requisito `pasta` (paquete `passt`, instalado: `passt-0^20261204.ga39d958-1.fc45`; Podman 6.2.1, backend netavark); se quita `down` de «Cómo»; se prohíbe quitar `network_mode: pasta` o cambiarlo por `host`, con el error que aparecería.
+- Se borró la red huérfana `rules_default` (`10.89.0.0/24`, proyecto `rules`), creada el 16/12 antes de fijar `name: cv-validacion`. Solo queda la red `podman`.
+
+### 15.3 Validación
+
+```text
+$ podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+exit=0
+```
+
+- html-validate 10.17.1: 0 errores y 0 avisos; `index.html` 115483 bytes, sin cambios. Ruido de npm: «npm warn deprecated glob@13.0.7» y aviso de nueva versión.
+- Volumen: `/src` montado `ro`; el contenedor lee el repositorio completo y `touch /src/…` devuelve «Read-only file system». El HOME del contenedor (`/root`) es escribible, como necesita npx.
+- Tras la ejecución no queda ninguna red `cv-validacion_*`. Entradas con `container_file_t`: 0.
+
+### 15.4 Configuración del volumen
+
+- `podman compose config` resuelve `../..` a la raíz del repositorio: `type: bind`, `target: /src`, `read_only: true`, sin `z`/`Z`; `security_opt: label=disable`. SELinux en Enforcing.
+- Dentro del contenedor, `/src` es el único montaje del equipo (`ro`). Los 334 ficheros del repositorio (los mismos que en el equipo, `.git` incluido) se leen; también `cv.pdf` (600), porque el root del contenedor es el uid 1000.
+- Bloqueados: crear fichero o carpeta, borrar, `chmod`, añadir a `index.html`, escribir en `.git` y `mount -o remount,rw /src` (sin `CAP_SYS_ADMIN`). Después, `git status` y los permisos no cambian; `container_file_t`: 0.
+- Consecuencia de `label=disable`: el proceso corre como `unconfined_u:unconfined_r:spc_t:s0`, sin confinamiento de SELinux. Lo limitan el montaje `:ro`, el modo rootless y que solo se monta el repositorio. Se anota en `validacion.md`, que prohíbe añadir otros volúmenes del equipo.
+
+### 15.5 Revisión cruzada de la documentación
+
+- Se borró `progress.md` (resumen de decisiones del 16/12, nunca versionado); las decisiones vigentes están en `.claude/` y su detalle en §13–§15.
+- Búsqueda de `compose`, `down`, `html-validate`, `podman` y `progress.md` en el repositorio: solo citan `down` §13 y §14, que son históricas y no se tocan. `.claude/CLAUDE.md`, `comandos.md`, `git.md` y `frontend.md` remiten a `validacion.md` sin repetir el comando: no cambian.
+- `validacion.md`: con `pasta`, compose ya no imprime «Network…»; el ruido real es «>>>> Executing external compose provider…», «Container…», «npm warn…» y «npm notice…». Se corrige la lista.
+- README §4, paso 7, decía solo «Ejecuta `stamp.sh` antes de hacer commit», sin el PDF, la validación ni `VERIFICACION.md`; ahora remite al orden de `comandos.md`, como §5.
+- El comando de `validacion.md` coincide con el comentario del YAML; `name: cv-validacion`, la versión `10.17.1` y `--max-warnings=0` coinciden entre el YAML, la regla y §15.3.
+
+```text
+$ podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+exit=0
+```
+
+- html-validate 10.17.1: 0 errores y 0 avisos; `index.html` sin cambios. Después: solo la red `podman`, `container_file_t`: 0 y `git status` sin ficheros nuevos.
+- Commit solo de documentación (`.claude/`, `README.md`, `VERIFICACION.md`): se omiten `stamp.sh` y la validación obligatoria, según `comandos.md`.

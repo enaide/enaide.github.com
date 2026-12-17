@@ -11,6 +11,10 @@ services:
   html-validate:
     image: docker.io/library/node:22-alpine
     working_dir: /src
+    # Red propia del contenedor con pasta (la de podman rootless), sin red
+    # puente de compose: no necesita subred, así que no choca con la de la
+    # red del equipo (p. ej., una wifi 10.0.0.0/8) y no deja redes que borrar.
+    network_mode: pasta
     volumes:
       # Raíz del repositorio, en solo lectura. Sin «z»/«Z»: reetiquetarían
       # con SELinux todos los ficheros del repositorio en el equipo.

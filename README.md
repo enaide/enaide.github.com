@@ -96,7 +96,7 @@ Mínimos: 4,5:1 texto, 3:1 componentes interactivos. Solo tres colores con signi
 4. Regenera el PDF con `python3 scripts/generate-cv.py`. El script usa solo la biblioteca estándar de Python y necesita Google Chrome o Chromium instalado; no añade dependencias al sitio publicado.
 5. **Diagrama:** edita `assets/img/diagrama-ancho.svg` o `diagrama-vertical.svg` y vuelve a pegar su contenido (sin el atributo `xmlns`) en el `<figure class="hero__figure">` de `index.html`.
 6. **Iconos:** añade el SVG original a color en `assets/img/icons/`, crea un `<symbol id="i-nombre" viewBox="…">` en el sprite al inicio de `<body>` con su contenido tal cual (los `id` internos deben ser únicos) y úsalo con `<svg class="icon"><use href="#i-nombre"/></svg>`. Si la marca lleva negro o un color muy oscuro, sustituye ese `fill="#xxx"` por `style="fill:var(--icon-reverse,#xxx)"` (y los blancos interiores por `var(--icon-paper,#fff)`) para que en el tema oscuro se vea la variante inversa. Solo iconos de tecnologías, desde librerías con licencia; nunca redibujados.
-7. Ejecuta `./scripts/stamp.sh` antes de hacer commit para actualizar la fecha.
+7. Antes del commit, sigue el orden de `.claude/rules/comandos.md` (§5, paso 3): incluye `./scripts/stamp.sh`, que actualiza la fecha.
 
 ### Enlaces de documentación por proyecto
 
