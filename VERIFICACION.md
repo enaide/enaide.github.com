@@ -376,3 +376,50 @@ exit=0
 
 - html-validate 10.17.1: 0 errores y 0 avisos; `index.html` sin cambios. Después: solo la red `podman`, `container_file_t`: 0 y `git status` sin ficheros nuevos.
 - Commit solo de documentación (`.claude/`, `README.md`, `VERIFICACION.md`): se omiten `stamp.sh` y la validación obligatoria, según `comandos.md`.
+
+---
+
+## 16. Sesión 17/12/2026 — reglas de Claude Code por disparador
+
+### 16.1 Objetivo y decisiones del usuario
+
+Reducir el contexto que cargan las reglas sin perder información y hacerlas explícitas para modelos más pequeños. La documentación oficial recomienda menos de 200 líneas **por fichero** CLAUDE.md (ya se cumplía: el mayor tenía 55). Aquí se reduce el total que se carga en cada escenario.
+
+Decisiones del usuario:
+
+- Un commit solo de documentación anota siempre en `VERIFICACION.md` (paso 4).
+- Un commit que cambia `validacion.compose.yaml` pasa la validación (pasos 3 y 4, sin `stamp.sh`).
+- Un cambio de código de `scripts/` sigue los pasos 2, 3 y 4.
+- Cuándo hace falta Lighthouse: sin cambios (pendiente de decidir).
+
+### 16.2 Incoherencias corregidas
+
+- `estilo-codigo.md` decía que fuera de la sección 1 solo hay hexadecimales en la paleta de print, pero `styles.css:136` tiene `fill: #000` en `.icon` (sección 2). Se documenta como excepción existente; el CSS no cambia.
+- El glob `assets/**/*.svg` cargaba 54 líneas de estilo al abrir los iconos Devicon, que se copian literalmente. Ahora ninguna regla de estilo se aplica a los SVG, y `frontend.md` dice que los iconos de terceros no se reformatean.
+- `git.md` repetía un resumen del orden de `comandos.md` sin la excepción de la documentación; ahora remite a él.
+- Con la regla anterior, un commit que solo cambiaba el YAML de validación se saltaba la validación; ahora la tabla de `comandos.md` la exige.
+
+### 16.3 Nueva estructura
+
+| Fichero | Se carga | Origen |
+| --- | --- | --- |
+| `CLAUDE.md` | Siempre | Qué es, índice; recibe «General» de `estilo-codigo.md` y la línea del README de `frontend.md` (ahora solo §1 y §2) |
+| `comandos.md` | Siempre | Orden de commit como tabla de decisión y formato de `VERIFICACION.md` |
+| `git.md` | Siempre | Sin el resumen duplicado; prohíbe `-A`, `.` y `--all`; criterio de §12.1 tras publicar |
+| `validacion.md` | Siempre | Comando, criterio, versión; enrutado de los fallos del entorno |
+| `validacion-entorno.md` | `validacion.compose.yaml` | Requisitos, SELinux y red de `validacion.md` |
+| `contenido.md` | `cv.md`, `index.html`, `llms.txt` | Sincronización, `grep` del nº de repositorios, anclas y excepciones |
+| `cv-markdown.md` | `cv.md`, `generate-cv.py` | Markdown del conversor, de `contenido.md` |
+| `frontend.md` | `index.html`, `assets/{css,js,img}/**` | Recibe el diagrama (con los dos `diff` completos) y los iconos de `contenido.md` |
+| `estilo-{html,css,js,scripts}.md` | Su fichero o carpeta | Sustituyen a `estilo-codigo.md` |
+
+`.claude/settings.local.json` (no versionado): `git push` pasa de `allow` a `ask`, y se deniegan `git add -A`, `git add .` y `git add --all`.
+
+### 16.4 Comprobaciones
+
+- **Cero pérdidas:** cada línea no vacía de las 7 reglas de `HEAD` se buscó en las nuevas (espacios normalizados). Las 39 que no aparecen literalmente son las reescrituras de §16.2 y §16.3: la tabla índice, los pasos 1 y 4 y su excepción, `git.md`, la frase inicial y la de «Suspendido» de `validacion.md`, los encabezados, el diagrama, los iconos y las anclas movidos, y la línea de hexadecimales corregida.
+- Los dos `diff` del diagrama de `frontend.md` salen vacíos.
+- El `grep` del nº de repositorios devuelve 6 líneas de `index.html`, 2 de `cv.md` y 1 de `llms.txt`.
+- Líneas cargadas por escenario (antes → después): arranque 168 → 133; `index.html` 257 → 230; `styles.css` 257 → 202; `main.js` 257 → 194; SVG de `assets/img` 257 → 184; `cv.md` 168 → 181; `generate-cv.py` 222 → 169; `stamp.sh` 222 → 153; YAML 168 → 172. Al arrancar, 11 930 → 8 683 bytes. Si una sesión carga todas las reglas, suman 333 líneas (antes 257).
+- `settings.local.json` sigue siendo JSON válido.
+- Commit solo de documentación: se omiten `stamp.sh` y la validación (pasos 2 y 3) y se anota esta sección (paso 4).

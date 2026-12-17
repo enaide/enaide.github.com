@@ -10,12 +10,29 @@ La validación de `index.html` con html-validate (en Podman, sin Node.js) se des
 
 ## Orden antes de un commit
 
-1. Si cambió `cv.md`, regenera `cv.pdf`.
+Los pasos, siempre en este orden:
+
+1. Regenera `cv.pdf` con `python3 scripts/generate-cv.py`.
 2. `./scripts/stamp.sh`.
 3. Valida `index.html` según `validacion.md`.
-4. Anota la verificación en `VERIFICACION.md` (secciones numeradas y fechadas).
+4. Anota la verificación en `VERIFICACION.md` (formato abajo).
 
-Si el commit solo cambia documentación interna (`README.md`, `VERIFICACION.md`, `.gitignore`, `.claude/`) o comentarios de `scripts/`, omite los pasos 2 y 3: la fecha del pie y de `sitemap.xml` anuncia cambios del sitio.
+Qué pasos lleva el commit según los ficheros que cambia. Si cambia ficheros de varias filas, haz todos los pasos que marque cualquiera de ellas.
+
+| Si el commit cambia… | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| `cv.md` | Sí | Sí | Sí | Sí |
+| Código de `scripts/` (no solo comentarios) | No | Sí | Sí | Sí |
+| `.claude/rules/validacion.compose.yaml` | No | No | Sí | Sí |
+| Solo documentación interna (`README.md`, `VERIFICACION.md`, `.gitignore`, el resto de `.claude/`) o solo comentarios de `scripts/` | No | No | No | Sí |
+| Cualquier otro fichero (`index.html`, `assets/`, `llms.txt`, `sitemap.xml`…) | No | Sí | Sí | Sí |
+
+La fecha del pie y de `sitemap.xml` anuncia cambios del sitio: por eso la documentación interna y el YAML de validación no ejecutan `stamp.sh`.
+
+### Formato de `VERIFICACION.md` (paso 4)
+
+- Añade al final, tras una línea `---`, una sección `## N. Sesión DD/MM/AAAA — tema`, con N = número de la última sección + 1, y subsecciones `### N.1`, `### N.2`…
+- Como en las secciones existentes, copia los comandos ejecutados y su resultado en bloques ` ```text `.
 
 ## Lo que conviene saber de cada uno
 

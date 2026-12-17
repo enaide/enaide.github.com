@@ -1,12 +1,12 @@
 ---
 paths:
   - "index.html"
-  - "assets/**"
+  - "assets/css/**"
+  - "assets/js/**"
+  - "assets/img/**"
 ---
 
 # Frontend
-
-Antes de cualquier cambio visual, lee `README.md` (concepto «Infraestructura visible», tokens y contraste, decisiones descartadas).
 
 ## CSS
 
@@ -27,8 +27,24 @@ Antes de cualquier cambio visual, lee `README.md` (concepto «Infraestructura vi
   - El CSS depende de `.js`/`.no-js`. Sin la clase `js`, el botón de tema se oculta, el menú móvil pasa a ser una lista que salta de línea y el diagrama aparece directamente en Ready, sin animación; además, se ignora el tema guardado.
   - No lo borres, no lo muevas a `main.js` ni a otro fichero y no le pongas `type="module"`: se ejecutaría después del primer pintado.
 - **`assets/js/main.js`** (módulo, al final de `<body>`): solo gestiona el *toggle* de tema (escribe en `localStorage` dentro de `try/catch`) y el menú móvil.
+- Todo acceso a `localStorage`, en el script inline o en `main.js`, va dentro de `try/catch`.
 - Sin JS, el sitio debe leerse y navegarse completo.
 - La animación Pending→Ready del diagrama es CSS puro y solo se activa con `prefers-reduced-motion: no-preference`.
+
+## Diagrama del clúster
+
+Las fuentes `assets/img/diagrama-ancho.svg` (≥ 640 px) y `diagrama-vertical.svg` (< 640 px) se pegan inline, sin `xmlns`, en `<figure class="hero__figure">`. La foto (`<picture>` con `foto.webp`/`foto.png`) **no** está en esa figure, sino en `.hero__text`. Tras editar el diagrama, comprueba que cada fuente y su copia inline coinciden. Los dos comandos deben salir vacíos:
+
+```bash
+diff <(sed 's/ xmlns="[^"]*"//; s/^ *//' assets/img/diagrama-ancho.svg) \
+     <(awk '/<svg class="diagram diagram--wide"/,/<\/svg>/' index.html | sed 's/^ *//')
+diff <(sed 's/ xmlns="[^"]*"//; s/^ *//' assets/img/diagrama-vertical.svg) \
+     <(awk '/<svg class="diagram diagram--tall"/,/<\/svg>/' index.html | sed 's/^ *//')
+```
+
+## Iconos
+
+*Sprite* de `<symbol id="i-…">` al inicio de `<body>`, copiados literalmente de los SVG *original* de Devicon en `assets/img/icons/`, con `id` internos únicos. Los rellenos negros u oscuros de marca pasan a `style="fill:var(--icon-reverse,#xxx)"` y los blancos interiores a `var(--icon-paper,#fff)`, para que el tema oscuro muestre la variante inversa oficial. Solo iconos de tecnologías con licencia; nunca redibujados. Los ficheros de `assets/img/icons/` son de terceros: no los reformatees.
 
 ## Validación
 

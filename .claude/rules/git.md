@@ -8,10 +8,10 @@
 
 ## Antes de hacer commit
 
-- Sigue el orden de `comandos.md`: PDF si cambió `cv.md`, `stamp.sh`, validación de `index.html` (`validacion.md`) y `VERIFICACION.md`.
-- Revisa `git status` y añade los ficheros por su ruta (`git add RUTA…`), no con `git add -A`: entraría cualquier fichero temporal que `.gitignore` no cubra.
+- Sigue «Orden antes de un commit» de `comandos.md`.
+- Revisa `git status` y añade los ficheros por su ruta (`git add RUTA…`). Nunca uses `git add -A`, `git add .` ni `git add --all`: entraría cualquier fichero temporal que `.gitignore` no cubra.
 
 ## Publicar
 
-- GitHub Pages despliega desde `main` / raíz (README §5): **un push a `main` publica el sitio**. No hagas push sin la confirmación del usuario.
-- Después de publicar, comprueba `https://enaide.github.io/`, `/cv.md`, `/cv.pdf` y `/sitemap.xml`.
+- GitHub Pages despliega desde `main` / raíz (README §5): **un push a `main` publica el sitio**. No hagas push sin la confirmación explícita del usuario en su último mensaje: una confirmación anterior no vale para otro push.
+- Después de publicar, comprueba que `https://enaide.github.io/`, `/cv.md`, `/cv.pdf` y `/sitemap.xml` responden HTTP 200 y que cada uno es idéntico byte a byte a su fichero local (`index.html`, `cv.md`, `cv.pdf`, `sitemap.xml`), como en VERIFICACION §12.1.
