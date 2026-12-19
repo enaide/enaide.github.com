@@ -67,10 +67,11 @@ La Habana, Cuba · 02/2018 – 06/2018
 ### Ingeniero de redes TIC y seguridad informática — Corporación CIMEX, nodo Holguín
 Holguín, Cuba · 11/2011 – 01/2018
 
-- Administré la red corporativa de transmisión de datos y servicios de la división Holguín sobre VMware vSphere 5.1 en servidores HP DL380p G8, SAN HP P2000 G3 MSA iSCSI y routers de cinco series Cisco (2811, 1941, 1841, 2600, 1700), con monitorización de tráfico en ManageEngine NetFlow Analyzer.
-- Administré Windows Server 2003 y 2008 R2 con SQL Server 2008 R2, servidores Linux CentOS y Ubuntu, e instalé los sistemas Western Union de la división.
+- Gestioné la virtualización de la división sobre VMware vSphere 5.1, en servidores HP DL380p G8 con almacenamiento SAN HP P2000 G3 MSA iSCSI.
+- Administré servidores Linux CentOS y Ubuntu y Windows Server 2003 y 2008 R2 con SQL Server 2008 R2, e instalé los sistemas Western Union de la división.
+- Mantuve la red corporativa de transmisión de datos con routers de cinco series Cisco (2811, 1941, 1841, 2600, 1700) y supervisé el tráfico con ManageEngine NetFlow Analyzer.
+- Obtuve la máxima calificación en las auditorías de seguridad de la Oficina de Seguridad para las Redes Informáticas (OSRI) en todos los departamentos auditados de la división.
 - Diseñé y desarrollé Western Union Statistic, sistema interno de reportes y distribución de ventas en USD (04/2017 – 11/2017, proyecto de Datacimex), con Python, Django y MongoDB.
-- Obtuve la máxima calificación en las auditorías de seguridad del OSRI en todos los departamentos auditados de la división.
 
 ### Administrador de redes — Dirección Provincial de Salud
 Holguín, Cuba · 2009 – 2011

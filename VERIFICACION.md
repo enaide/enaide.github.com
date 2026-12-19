@@ -554,3 +554,35 @@ EXIT=0
 ```
 
 html-validate 10.17.1: aprobado, sin problemas listados.
+
+---
+
+## 20. Sesión 19/12/2026 — experiencia en Corporación CIMEX
+
+### 20.1 Cambio
+
+Los puntos de CIMEX en `cv.md` pasan de 4 a 5, con los mismos datos:
+
+- Un punto por área: virtualización (vSphere 5.1, HP DL380p G8, SAN P2000 iSCSI), servidores (Linux primero, después Windows y SQL Server) y red (routers Cisco y NetFlow Analyzer).
+- OSRI desarrollado («Oficina de Seguridad para las Redes Informáticas») y por delante de Western Union Statistic.
+- Verbos variados para no repetir «Administré»: «Gestioné» la virtualización, «Mantuve» la red y «supervisé» el tráfico.
+
+Sincronización según `contenido.md`:
+
+- `index.html`, `#experiencia`: los mismos 5 puntos en el mismo orden. `llms.txt` no menciona CIMEX.
+
+### 20.2 Pasos 1 a 3
+
+```text
+$ python3 scripts/generate-cv.py
+PDF generado: /home/enaide/Documents/CV/enaide.github.com/cv.pdf
+3 páginas · 594.96 x 841.92 pts (A4) · 93747 bytes
+$ ./scripts/stamp.sh
+updated: 2026-12-19
+$ podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+EXIT=0
+$ diff <(puntos de CIMEX en cv.md) <(puntos de CIMEX en index.html)
+(sin diferencias)
+```
+
+html-validate 10.17.1: aprobado, sin problemas listados.
