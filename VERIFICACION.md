@@ -515,7 +515,7 @@ Puntos de Cognidatum en `cv.md`:
 - VPS concretado como «Linux (Ubuntu)» y servicios «en contenedores».
 - Servicios de datos con «volúmenes persistentes y comprobaciones de estado (healthchecks)».
 - Nuevo: copias de seguridad periódicas con cron de PostgreSQL y MariaDB (pg_dump, mariadb-dump) y de los volúmenes Docker en un destino separado. Dato confirmado por el usuario; las evidencias no se conservan.
-- Nuevo: monitorización con Portainer y los logs de los contenedores.
+- Nuevo: monitorización con Portainer y los logs de los contenedores. El usuario prefiere la redacción «Hice la monitorización…» a «Monitoricé…»; se cambia en un commit posterior (§19.3).
 - WordPress: se quita BuddyPress de la lista de sitios («entre ellos Cognidatum y La Ponina») y cada sitio tiene su base de datos lógica en MariaDB.
 - Orden: datos, copias, monitorización y WordPress. cron no se añade a Habilidades.
 
@@ -538,3 +538,19 @@ EXIT=0
 ```
 
 html-validate 10.17.1: aprobado, sin problemas listados. `sitemap.xml` no cambia: ya tenía la fecha de hoy.
+
+### 19.3 Redacción de la monitorización
+
+«Monitoricé los servicios…» pasa a «Hice la monitorización de los servicios…» en `cv.md` y en `index.html`, a petición del usuario. `llms.txt` no menciona la monitorización.
+
+```text
+$ python3 scripts/generate-cv.py
+PDF generado: /home/enaide/Documents/CV/enaide.github.com/cv.pdf
+3 páginas · 594.96 x 841.92 pts (A4) · 93131 bytes
+$ ./scripts/stamp.sh
+updated: 2026-12-19
+$ podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+EXIT=0
+```
+
+html-validate 10.17.1: aprobado, sin problemas listados.

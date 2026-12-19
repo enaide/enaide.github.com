@@ -31,7 +31,7 @@ Proyecto personal de servicios digitales · Galicia, España · 2025–09/2026
 - Configuré Traefik v3.4 y Nginx 1.28 como proxies inversos para 14 routers y 15 nombres de host, con redirección de HTTP a HTTPS, terminación TLS y certificados automáticos mediante Let's Encrypt.
 - Administré 3 servicios de datos —PostgreSQL 17 con pgvector, MariaDB 11.8 y Redis 7— con volúmenes persistentes y comprobaciones de estado (healthchecks).
 - Programé con cron copias de seguridad periódicas de PostgreSQL y MariaDB con pg_dump y mariadb-dump, y de los volúmenes Docker, en un destino separado.
-- Monitoricé los servicios con Portainer y con los logs de los contenedores.
+- Hice la monitorización de los servicios con Portainer y con los logs de los contenedores.
 - Desplegué 3 sitios WordPress 6.8.3 con PHP 8.3-FPM —entre ellos Cognidatum y La Ponina—, cada uno con su propia base de datos lógica en MariaDB 11.8, volúmenes persistentes, healthchecks, caché FastCGI y limitación de peticiones.
 - Implementé n8n en 3 roles especializados —editor, webhook y worker— y desplegué Chatwoot y Typebot con 2 servicios cada uno, además de MinIO, NocoDB, Evolution API y pgAdmin.
 
