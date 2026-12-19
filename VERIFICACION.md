@@ -451,3 +451,22 @@ EXIT=0
 ```
 
 html-validate 10.17.1: aprobado, sin problemas listados.
+
+### 17.3 Publicación
+
+Commit `ca87c20` («Actualiza el titular del CV»). El push sube también `90416e6`, que estaba pendiente.
+
+```text
+$ git push origin main
+To github.com:enaide/enaide.github.com.git
+   d537a6e..ca87c20  main -> main
+```
+
+Comprobación de §12.1, con `curl` y `cmp` contra los ficheros locales. Pasa al tercer intento, unos 40 s después del push:
+
+```text
+/ → HTTP 200 · idéntico
+/cv.md → HTTP 200 · idéntico
+/cv.pdf → HTTP 200 · idéntico
+/sitemap.xml → HTTP 200 · idéntico
+```
