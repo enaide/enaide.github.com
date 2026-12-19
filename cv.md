@@ -25,7 +25,7 @@ Busco una posición DevOps en España con incorporación inmediata. Tengo reside
 ## Experiencia profesional
 
 ### Ingeniero DevOps Senior — Cognidatum
-Proyecto personal de servicios digitales · Galicia, España · 2025–09/2026
+Proyecto personal de servicios digitales · Galicia, España · 09/2025–09/2026
 
 - A lo largo del proyecto desplegué y administré 21 servicios en contenedores —14 plataformas y componentes— con Docker Swarm en 1 VPS Linux (Ubuntu) de Contabo, gestionados con Portainer y organizados en 3 redes Docker externas.
 - Configuré Traefik v3.4 y Nginx 1.28 como proxies inversos para 14 routers y 15 nombres de host, con redirección de HTTP a HTTPS, terminación TLS y certificados automáticos mediante Let's Encrypt.

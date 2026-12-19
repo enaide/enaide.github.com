@@ -9,7 +9,7 @@
 
 ## Experiencia reciente
 
-- **Ingeniero DevOps Senior — Cognidatum (2025–09/2026):** proyecto personal de servicios digitales. Despliegue acumulado de 21 servicios en contenedores, correspondientes a 14 plataformas y componentes, con Docker Swarm en 1 VPS Linux (Ubuntu) de Contabo, gestión con Portainer, proxies Traefik/Nginx, TLS automático, 3 sitios WordPress y servicios PostgreSQL, MariaDB y Redis, con copias de seguridad periódicas mediante pg_dump, mariadb-dump y de los volúmenes Docker.
+- **Ingeniero DevOps Senior — Cognidatum (09/2025–09/2026):** proyecto personal de servicios digitales. Despliegue acumulado de 21 servicios en contenedores, correspondientes a 14 plataformas y componentes, con Docker Swarm en 1 VPS Linux (Ubuntu) de Contabo, gestión con Portainer, proxies Traefik/Nginx, TLS automático, 3 sitios WordPress y servicios PostgreSQL, MariaDB y Redis, con copias de seguridad periódicas mediante pg_dump, mariadb-dump y de los volúmenes Docker.
 - **Desarrollador backend — Getronics (06/2024–03/2025):** último puesto como empleado dentro de una empresa, con Generalitat de Catalunya como cliente. Componentes Java 17 y Spring Boot 3.x sobre microservicios desplegados en Kubernetes y Docker.
 
 ## Proyectos de IA aplicada e inferencia local (2025)

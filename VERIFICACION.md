@@ -586,3 +586,30 @@ $ diff <(puntos de CIMEX en cv.md) <(puntos de CIMEX en index.html)
 ```
 
 html-validate 10.17.1: aprobado, sin problemas listados.
+
+---
+
+## 21. Sesión 19/12/2026 — fecha de inicio en Cognidatum
+
+### 21.1 Cambio
+
+El periodo de Cognidatum en `cv.md` pasa de «2025–09/2026» a «09/2025–09/2026».
+
+Sincronización según `contenido.md`:
+
+- `index.html`, `#experiencia`: la misma fecha en `p.job__meta`.
+- `llms.txt`, experiencia reciente: «Cognidatum (09/2025–09/2026)». El perfil («durante 2025–2026») no cambia.
+
+### 21.2 Pasos 1 a 3
+
+```text
+$ python3 scripts/generate-cv.py
+PDF generado: /home/enaide/Documents/CV/enaide.github.com/cv.pdf
+3 páginas · 594.96 x 841.92 pts (A4) · 93743 bytes
+$ ./scripts/stamp.sh
+updated: 2026-12-19
+$ podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+EXIT=0
+```
+
+html-validate 10.17.1: aprobado, sin problemas listados.
