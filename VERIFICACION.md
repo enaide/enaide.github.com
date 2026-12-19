@@ -470,3 +470,36 @@ Comprobación de §12.1, con `curl` y `cmp` contra los ficheros locales. Pasa al
 /cv.pdf → HTTP 200 · idéntico
 /sitemap.xml → HTTP 200 · idéntico
 ```
+
+---
+
+## 18. Sesión 19/12/2026 — nuevo extracto profesional
+
+### 18.1 Cambio
+
+El «Extracto profesional» de `cv.md` pasa de 2 a 5 párrafos: perfil, proyectos de 2026 (Terraform, Ansible, Helm, Podman), Cognidatum, trayectoria desde 2007 y búsqueda de empleo.
+
+Revisión de datos contra la experiencia del propio CV:
+
+- AWS 2018–2023 (Fivana, Datamartin), Jenkins (Datamartin), Kubernetes y Docker (Getronics), desarrollo 2018–2025 y RHEL 9 en tres máquinas (ansible-wordpress): coinciden.
+- Ajuste: «21 servicios de 14 plataformas» pasa a «21 servicios de 14 plataformas y componentes», como en la experiencia de Cognidatum.
+
+Sincronización según `contenido.md`:
+
+- `index.html`, `#perfil`: los mismos 5 párrafos, salvo «Tengo residencia y permiso de trabajo vigentes» (excepción deliberada). `github.com/enaide` es un enlace con `rel="me noopener"`.
+- El extracto ya no menciona los 7 repositorios de IA. El `grep` del nº de repositorios devuelve 5 líneas de `index.html`, 1 de `cv.md` y 1 de `llms.txt`.
+- `<head>`, JSON-LD y `llms.txt` no cambian: no copian el extracto y lo que dicen sigue siendo cierto.
+
+### 18.2 Pasos 1 a 3
+
+```text
+$ python3 scripts/generate-cv.py
+PDF generado: /home/enaide/Documents/CV/enaide.github.com/cv.pdf
+3 páginas · 594.96 x 841.92 pts (A4) · 91698 bytes
+$ ./scripts/stamp.sh
+updated: 2026-12-19
+$ podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+EXIT=0
+```
+
+html-validate 10.17.1: aprobado, sin problemas listados. `sitemap.xml` no cambia: ya tenía la fecha de hoy.

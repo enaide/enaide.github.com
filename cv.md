@@ -10,9 +10,15 @@ ecfcode@gmail.com · +34 644 753 633 · enaide.github.io · linkedin.com/in/enai
 
 ## Extracto profesional
 
-Ingeniero DevOps Senior con trayectoria profesional en TI desde 2007 y experiencia en administración de infraestructura desde 2009. Trabajé con AWS en puestos de desarrollo entre 2018 y 2023 y asumí la administración integral de infraestructura cloud durante 2025–2026. Mi recorrido combina desarrollo de software, administración de redes y sistemas, y operación de servicios en contenedores.
+Ingeniero DevOps Senior. Automatizo infraestructura en AWS con Terraform y Ansible, y despliego y opero servicios en contenedores con Docker, Podman y Kubernetes sobre Linux. Trabajo también con Git, Bash y Python.
 
-En Cognidatum desplegué 21 servicios correspondientes a 14 plataformas y componentes con Docker Swarm en 1 VPS de Contabo. En 2025 desarrollé los proyectos de IA aplicada que documento en 7 repositorios públicos: ingesta documental para RAG, recuperación aumentada, búsqueda híbrida y transcripción en GPU con FastAPI, Celery, Redis, Docling, Ollama y faster-whisper. En 2026 automaticé infraestructura con Terraform y Ansible, construí un clúster Kubernetes de tres nodos en AWS y empaqueté servicios con Podman, Helm e imágenes distroless sin root. Busco una posición DevOps en España con incorporación inmediata.
+En 2026 automaticé con Terraform un clúster Kubernetes de tres nodos EC2 Spot en AWS, con estado remoto en S3, el join command en SSM Parameter Store sin SSH entre nodos, red Calico e IAM de mínimo privilegio. Con Ansible desplegué un stack LAMP en tres máquinas RHEL 9 con SELinux activo, hardening de MariaDB y verificación de punta a punta. Empaqueté servicios con Helm 4, Podman e imágenes distroless sin root.
+
+En mi proyecto Cognidatum desplegué y administré 21 servicios de 14 plataformas y componentes con Docker Swarm, con Traefik y Nginx como proxies inversos, TLS automático con Let's Encrypt, healthchecks y bases de datos PostgreSQL, MariaDB y Redis con persistencia.
+
+Trabajo en TI desde 2007 y tengo experiencia en administración de infraestructura desde 2009: redes y servidores Linux y Windows, VMware vSphere y monitorización de tráfico con NetFlow. Entre 2018 y 2025 fui desarrollador: trabajé con AWS entre 2018 y 2023, con integración continua (CI/CD) en Jenkins y con microservicios desplegados en Kubernetes y Docker. Por eso conozco los dos lados: el código y la infraestructura donde corre.
+
+Busco una posición DevOps en España con incorporación inmediata. Tengo residencia y permiso de trabajo vigentes. El código de mis proyectos está en github.com/enaide.
 
 ---
 
