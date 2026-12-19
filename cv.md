@@ -1,6 +1,6 @@
 # Enaide Corrales Fernández
 
-Ingeniero DevOps Senior · Terraform · Ansible · Kubernetes · AWS · IA aplicada
+Ingeniero DevOps Senior | Infraestructura como código en AWS con Terraform y Ansible | Kubernetes · Docker · CI/CD · Linux
 
 A Coruña, Galicia (España) · Residencia y permiso de trabajo vigentes
 

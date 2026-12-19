@@ -423,3 +423,31 @@ Decisiones del usuario:
 - Líneas cargadas por escenario (antes → después): arranque 168 → 133; `index.html` 257 → 230; `styles.css` 257 → 202; `main.js` 257 → 194; SVG de `assets/img` 257 → 184; `cv.md` 168 → 181; `generate-cv.py` 222 → 169; `stamp.sh` 222 → 153; YAML 168 → 172. Al arrancar, 11 930 → 8 683 bytes. Si una sesión carga todas las reglas, suman 333 líneas (antes 257).
 - `settings.local.json` sigue siendo JSON válido.
 - Commit solo de documentación: se omiten `stamp.sh` y la validación (pasos 2 y 3) y se anota esta sección (paso 4).
+
+---
+
+## 17. Sesión 19/12/2026 — nuevo titular del CV
+
+### 17.1 Cambio
+
+El titular de `cv.md` pasa de «Ingeniero DevOps Senior · Terraform · Ansible · Kubernetes · AWS · IA aplicada» a «Ingeniero DevOps Senior | Infraestructura como código en AWS con Terraform y Ansible | Kubernetes · Docker · CI/CD · Linux».
+
+Sincronización según `contenido.md`:
+
+- `index.html`, hero: `p.hero__title` copia el titular nuevo.
+- `index.html`, JSON-LD: `knowsAbout` añade «Infraestructura como código», «CI/CD» y «Linux», que el titular nombra y no estaban. `jobTitle` («Ingeniero DevOps Senior») no cambia.
+- `<title>`, `meta description`, `og:*`, `twitter:*` y `llms.txt` no cambian: no reproducen el titular y su contenido sigue siendo cierto.
+
+### 17.2 Pasos 1 a 3
+
+```text
+$ python3 scripts/generate-cv.py
+PDF generado: /home/enaide/Documents/CV/enaide.github.com/cv.pdf
+3 páginas · 594.96 x 841.92 pts (A4) · 90925 bytes
+$ ./scripts/stamp.sh
+updated: 2026-12-19
+$ podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+EXIT=0
+```
+
+html-validate 10.17.1: aprobado, sin problemas listados.
