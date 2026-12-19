@@ -613,3 +613,22 @@ EXIT=0
 ```
 
 html-validate 10.17.1: aprobado, sin problemas listados.
+
+### 21.3 Publicación
+
+Commit `f905aa2` («Corrige la fecha de inicio en Cognidatum»).
+
+```text
+$ git push origin main
+To github.com:enaide/enaide.github.com.git
+   290ad9e..f905aa2  main -> main
+```
+
+Comprobación de §12.1, con `curl` y `cmp` contra los ficheros locales:
+
+```text
+/ → HTTP 200 · idéntico
+/cv.md → HTTP 200 · idéntico
+/cv.pdf → HTTP 200 · idéntico
+/sitemap.xml → HTTP 200 · idéntico
+```
