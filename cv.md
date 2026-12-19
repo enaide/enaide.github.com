@@ -27,10 +27,12 @@ Busco una posición DevOps en España con incorporación inmediata. Tengo reside
 ### Ingeniero DevOps Senior — Cognidatum
 Proyecto personal de servicios digitales · Galicia, España · 2025–09/2026
 
-- Desplegué y administré a lo largo del proyecto 21 servicios correspondientes a 14 plataformas y componentes con Docker Swarm en 1 VPS de Contabo, gestionados con Portainer y organizados en 3 redes Docker externas.
+- A lo largo del proyecto desplegué y administré 21 servicios en contenedores —14 plataformas y componentes— con Docker Swarm en 1 VPS Linux (Ubuntu) de Contabo, gestionados con Portainer y organizados en 3 redes Docker externas.
 - Configuré Traefik v3.4 y Nginx 1.28 como proxies inversos para 14 routers y 15 nombres de host, con redirección de HTTP a HTTPS, terminación TLS y certificados automáticos mediante Let's Encrypt.
-- Desplegué 3 sitios WordPress 6.8.3 con PHP 8.3-FPM —Cognidatum, BuddyPress y La Ponina— con 3 bases de datos lógicas independientes en MariaDB 11.8, volúmenes persistentes, healthchecks, caché FastCGI y limitación de peticiones.
-- Administré 3 servicios de datos —PostgreSQL 17 con pgvector, MariaDB 11.8 y Redis 7— con persistencia y comprobaciones de estado.
+- Administré 3 servicios de datos —PostgreSQL 17 con pgvector, MariaDB 11.8 y Redis 7— con volúmenes persistentes y comprobaciones de estado (healthchecks).
+- Programé con cron copias de seguridad periódicas de PostgreSQL y MariaDB con pg_dump y mariadb-dump, y de los volúmenes Docker, en un destino separado.
+- Monitoricé los servicios con Portainer y con los logs de los contenedores.
+- Desplegué 3 sitios WordPress 6.8.3 con PHP 8.3-FPM —entre ellos Cognidatum y La Ponina—, cada uno con su propia base de datos lógica en MariaDB 11.8, volúmenes persistentes, healthchecks, caché FastCGI y limitación de peticiones.
 - Implementé n8n en 3 roles especializados —editor, webhook y worker— y desplegué Chatwoot y Typebot con 2 servicios cada uno, además de MinIO, NocoDB, Evolution API y pgAdmin.
 
 ### Desarrollador backend — Getronics (cliente: Generalitat de Catalunya)

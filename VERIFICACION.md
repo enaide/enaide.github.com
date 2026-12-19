@@ -503,3 +503,38 @@ EXIT=0
 ```
 
 html-validate 10.17.1: aprobado, sin problemas listados. `sitemap.xml` no cambia: ya tenía la fecha de hoy.
+
+---
+
+## 19. Sesión 19/12/2026 — experiencia en Cognidatum
+
+### 19.1 Cambio
+
+Puntos de Cognidatum en `cv.md`:
+
+- VPS concretado como «Linux (Ubuntu)» y servicios «en contenedores».
+- Servicios de datos con «volúmenes persistentes y comprobaciones de estado (healthchecks)».
+- Nuevo: copias de seguridad periódicas con cron de PostgreSQL y MariaDB (pg_dump, mariadb-dump) y de los volúmenes Docker en un destino separado. Dato confirmado por el usuario; las evidencias no se conservan.
+- Nuevo: monitorización con Portainer y los logs de los contenedores.
+- WordPress: se quita BuddyPress de la lista de sitios («entre ellos Cognidatum y La Ponina») y cada sitio tiene su base de datos lógica en MariaDB.
+- Orden: datos, copias, monitorización y WordPress. cron no se añade a Habilidades.
+
+Sincronización según `contenido.md`:
+
+- `index.html`, `#experiencia`: los mismos puntos en el mismo orden.
+- `llms.txt`: el resumen de Cognidatum añade el VPS Ubuntu y las copias de seguridad.
+- `<head>` y JSON-LD no cambian.
+
+### 19.2 Pasos 1 a 3
+
+```text
+$ python3 scripts/generate-cv.py
+PDF generado: /home/enaide/Documents/CV/enaide.github.com/cv.pdf
+3 páginas · 594.96 x 841.92 pts (A4) · 93127 bytes
+$ ./scripts/stamp.sh
+updated: 2026-12-19
+$ podman compose -f .claude/rules/validacion.compose.yaml run --rm html-validate
+EXIT=0
+```
+
+html-validate 10.17.1: aprobado, sin problemas listados. `sitemap.xml` no cambia: ya tenía la fecha de hoy.

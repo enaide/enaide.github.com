@@ -334,10 +334,12 @@
       <h3 id="j1-title" class="job__title">Ingeniero DevOps Senior <span class="job__org">— Cognidatum</span></h3>
       <p class="job__meta mono">Proyecto personal de servicios digitales · Galicia, España · 2025–09/2026</p>
       <ul class="job__list">
-        <li>Desplegué y administré a lo largo del proyecto 21 servicios correspondientes a 14 plataformas y componentes con Docker Swarm en 1 VPS de Contabo, gestionados con Portainer y organizados en 3 redes Docker externas.</li>
+        <li>A lo largo del proyecto desplegué y administré 21 servicios en contenedores —14 plataformas y componentes— con Docker Swarm en 1 VPS Linux (Ubuntu) de Contabo, gestionados con Portainer y organizados en 3 redes Docker externas.</li>
         <li>Configuré Traefik v3.4 y Nginx 1.28 como proxies inversos para 14 routers y 15 nombres de host, con redirección de HTTP a HTTPS, terminación TLS y certificados automáticos mediante Let's Encrypt.</li>
-        <li>Desplegué 3 sitios WordPress 6.8.3 con PHP 8.3-FPM —Cognidatum, BuddyPress y La Ponina— con 3 bases de datos lógicas independientes en MariaDB 11.8, volúmenes persistentes, healthchecks, caché FastCGI y limitación de peticiones.</li>
-        <li>Administré 3 servicios de datos —PostgreSQL 17 con pgvector, MariaDB 11.8 y Redis 7— con persistencia y comprobaciones de estado.</li>
+        <li>Administré 3 servicios de datos —PostgreSQL 17 con pgvector, MariaDB 11.8 y Redis 7— con volúmenes persistentes y comprobaciones de estado (healthchecks).</li>
+        <li>Programé con cron copias de seguridad periódicas de PostgreSQL y MariaDB con pg_dump y mariadb-dump, y de los volúmenes Docker, en un destino separado.</li>
+        <li>Monitoricé los servicios con Portainer y con los logs de los contenedores.</li>
+        <li>Desplegué 3 sitios WordPress 6.8.3 con PHP 8.3-FPM —entre ellos Cognidatum y La Ponina—, cada uno con su propia base de datos lógica en MariaDB 11.8, volúmenes persistentes, healthchecks, caché FastCGI y limitación de peticiones.</li>
         <li>Implementé n8n en 3 roles especializados —editor, webhook y worker— y desplegué Chatwoot y Typebot con 2 servicios cada uno, además de MinIO, NocoDB, Evolution API y pgAdmin.</li>
       </ul>
       <p class="tech"><span class="tech__label">Tecnologías:</span> Docker Swarm, Portainer, Traefik, Nginx, WordPress, PostgreSQL, MariaDB, Redis, n8n, Chatwoot, Typebot, MinIO</p>
